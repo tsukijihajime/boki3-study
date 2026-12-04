@@ -51,8 +51,11 @@ const sections = computed(() => {
         <tbody>
           <tr v-for="r in s.rows" :key="r.chapter">
             <td>{{ r.title }}</td>
-            <td>{{ r.attempted }}</td>
-            <td>{{ r.attempted === 0 ? '-' : r.ratePercent + '%' }}</td>
+            <td v-if="r.total === 0" colspan="2" class="empty">問題なし（解説のみ）</td>
+            <template v-else>
+              <td>{{ r.attempted }} / {{ r.total }}</td>
+              <td>{{ r.attempted === 0 ? '-' : r.ratePercent + '%' }}</td>
+            </template>
           </tr>
         </tbody>
       </table>

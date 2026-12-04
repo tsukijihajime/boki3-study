@@ -60,6 +60,10 @@ describe('summarizeChapters', () => {
     expect(r[1]).toMatchObject({ attempted: 0, ratePercent: 0 });
     expect(r[3]).toMatchObject({ title: 'zzz', known: false });
   });
+  it('章ごとの問題数 total を返す（問題0問の章は 0）', () => {
+    const r = summarizeChapters(chapters, qs, stats);
+    expect(r.map((x) => x.total)).toEqual([2, 0, 1, 1]);
+  });
   it('問題も章も無ければ空', () => expect(summarizeChapters([], [], stats)).toEqual([]));
 });
 

@@ -54,7 +54,8 @@ export function summarizeChapters(
   ]
   return rows.map((r) => {
     const s = chapterStats(r.chapter)
-    return { ...r, attempted: s.attempted, ratePercent: completionPercent(s.correct, s.attempted) }
+    const total = questions.filter((q) => q.chapter === r.chapter).length
+    return { ...r, total, attempted: s.attempted, ratePercent: completionPercent(s.correct, s.attempted) }
   })
 }
 
