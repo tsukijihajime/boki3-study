@@ -1,0 +1,201 @@
+[
+  {
+    "id": "step2-ch3-001",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "仕入先から商品 180,000 円を仕入れ、代金は約束手形を振り出して支払った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "仕入",
+        "amount": 180000
+      },
+      {
+        "side": "credit",
+        "account": "支払手形",
+        "amount": 180000
+      }
+    ],
+    "explanation": "仕入（費用）の発生は借方に記入します。約束手形を振り出すと、期日に代金を支払う義務を負うので、支払手形（負債）の増加として貸方に記入します。代金を手形で支払うと問題文にあるので、買掛金ではありません。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-002",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "得意先に商品 250,000 円を販売し、代金は得意先が振り出した約束手形で受け取った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "受取手形",
+        "amount": 250000
+      },
+      {
+        "side": "credit",
+        "account": "売上",
+        "amount": 250000
+      }
+    ],
+    "explanation": "約束手形を受け取ると、期日に代金を受け取る権利を持つので、受取手形（資産）の増加として借方に記入します。売上（収益）の発生は貸方です。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-003",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "以前に受け取っていた約束手形 250,000 円が期日をむかえ、当座預金口座に入金された。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "当座預金",
+        "amount": 250000
+      },
+      {
+        "side": "credit",
+        "account": "受取手形",
+        "amount": 250000
+      }
+    ],
+    "explanation": "手形の代金が入金されたので、当座預金（資産）の増加を借方、受取手形（資産）の減少を貸方に記入します。売上は手形を受け取った販売時に記録済みなので、ここでは書きません。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-004",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "得意先に対する売掛金 140,000 円について、得意先が振り出した約束手形を受け取った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "受取手形",
+        "amount": 140000
+      },
+      {
+        "side": "credit",
+        "account": "売掛金",
+        "amount": 140000
+      }
+    ],
+    "explanation": "代金を受け取る権利が、売掛金から受取手形に形を変えただけです。受取手形（資産）の増加を借方、売掛金（資産）の減少を貸方に記入します。新たな販売ではないので、売上は書きません。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-005",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "取引先に現金 400,000 円を貸し付け、借用証書の代わりに取引先が振り出した約束手形を受け取った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "手形貸付金",
+        "amount": 400000
+      },
+      {
+        "side": "credit",
+        "account": "現金",
+        "amount": 400000
+      }
+    ],
+    "explanation": "お金を貸し付けて手形を受け取ったときは、商品売買で使う受取手形ではなく、手形貸付金（資産）の増加として借方に記入します。現金（資産）の減少は貸方です。借りた側は手形借入金（負債）で処理します。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-006",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "仕入先に商品 300,000 円を注文し、手付金として 60,000 円を現金で支払った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "前払金",
+        "amount": 60000
+      },
+      {
+        "side": "credit",
+        "account": "現金",
+        "amount": 60000
+      }
+    ],
+    "explanation": "まだ商品を受け取っていないので、仕入は計上しません。先に支払った手付金は、あとで商品を受け取る権利として前払金（資産）の増加を借方に記入します。現金（資産）の減少は貸方です。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-007",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "注文していた商品 300,000 円を受け取った。代金のうち 60,000 円は注文時に支払った手付金と相殺し、残額は掛けとした。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "仕入",
+        "amount": 300000
+      },
+      {
+        "side": "credit",
+        "account": "前払金",
+        "amount": 60000
+      },
+      {
+        "side": "credit",
+        "account": "買掛金",
+        "amount": 240000
+      }
+    ],
+    "explanation": "商品を受け取った時点で、仕入（費用）を全額 300,000 円で借方に記入します。貸方は、手付金の分を前払金（資産）の減少 60,000 円、残額を買掛金（負債）の増加 240,000 円（300,000 − 60,000）として記入します。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-008",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "得意先から商品 120,000 円の注文を受け、内金として 30,000 円が普通預金口座に振り込まれた。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "普通預金",
+        "amount": 30000
+      },
+      {
+        "side": "credit",
+        "account": "前受金",
+        "amount": 30000
+      }
+    ],
+    "explanation": "まだ商品を渡していないので、売上は計上しません。先に受け取った内金は、あとで商品を渡す義務として前受金（負債）の増加を貸方に記入します。普通預金（資産）の増加は借方です。",
+    "reviewed": false
+  },
+  {
+    "id": "step2-ch3-009",
+    "set": "public",
+    "chapter": "step2-ch3",
+    "type": "journal",
+    "text": "取引先に貸し付けていた 200,000 円の返済を受け、利息 4,000 円とともに普通預金口座に入金された。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "普通預金",
+        "amount": 204000
+      },
+      {
+        "side": "credit",
+        "account": "貸付金",
+        "amount": 200000
+      },
+      {
+        "side": "credit",
+        "account": "受取利息",
+        "amount": 4000
+      }
+    ],
+    "explanation": "普通預金には元本と利息の合計 204,000 円が入金されたので、普通預金（資産）の増加を借方に 1 行で記入します。貸方は、元本を貸付金（資産）の減少、利息を受取利息（収益）の発生として分けます。元本の返済は収益ではありません。",
+    "reviewed": false
+  }
+]
