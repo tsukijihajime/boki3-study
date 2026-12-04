@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { findPrivateLeak } from '../scripts/check-dist'
+import { findPrivateLeak, findPrivateContentLeak } from '../src/lib/distCheck'
 
 function tmp() {
   return mkdtempSync(join(tmpdir(), 'dist-'))
@@ -27,10 +27,45 @@ describe('findPrivateLeak', () => {
       expect(findPrivateLeak(d), s).toEqual(['c.js'])
     }
   })
+  it('JSON.parse 内のエスケープ形式 \\"set\\":\\"private\\" も検出する', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'e.js'), String.raw`JSON.parse("[{\"id\":\"x\",\"set\":\"private\"}]")`)
+    expect(findPrivateLeak(d)).toEqual(['e.js'])
+  })
   it('サブディレクトリも走査する', () => {
     const d = tmp()
     mkdirSync(join(d, 'assets'))
     writeFileSync(join(d, 'assets', 'c.js'), '{"set":"private"}')
     expect(findPrivateLeak(d)).toEqual(['assets/c.js'])
+  })
+})
+
+describe('findPrivateContentLeak', () => {
+  const TEXT = 'ZZ秘密の問題文ですよ'
+  function privDir() {
+    const p = tmp()
+    writeFileSync(join(p, 'q.json'), JSON.stringify([{ id: 'p1', text: TEXT, explanation: 'ZZ秘密の解説ですよ' }]))
+    return p
+  }
+  it('private の問題文が dist にあれば報告する', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), `x="${TEXT}"`)
+    writeFileSync(join(d, 'b.js'), 'x="ok"')
+    expect(findPrivateContentLeak(d, privDir())).toEqual(['a.js'])
+  })
+  it('解説の混入も報告する', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), 'ZZ秘密の解説ですよ')
+    expect(findPrivateContentLeak(d, privDir())).toEqual(['a.js'])
+  })
+  it('含まれなければ空', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'b.js'), 'x="ok"')
+    expect(findPrivateContentLeak(d, privDir())).toEqual([])
+  })
+  it('private ディレクトリが無ければ空', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), `x="${TEXT}"`)
+    expect(findPrivateContentLeak(d, join(tmpdir(), 'no-such-dir-zz'))).toEqual([])
   })
 })

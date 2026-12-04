@@ -1,7 +1,8 @@
 
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
-import { validateQuestions } from '../src/lib/schema'
+import { validateQuestions, checkSetFolder, checkChapters } from '../src/lib/schema'
+import { listChapters } from '../src/lib/chapters'
 
 function walk(dir: string): string[] {
   if (!existsSync(dir)) return []
@@ -26,6 +27,9 @@ for (const f of walk(root)) {
   }
 }
 errors.push(...validateQuestions(items))
+errors.push(...checkSetFolder(items))
+const chapterIds = new Set(listChapters(resolve('site/steps')).map((c) => c.chapter))
+errors.push(...checkChapters(items, chapterIds))
 if (errors.length > 0) {
   console.error('validate: 問題データにエラーがある:')
   for (const e of errors) console.error(`  ${e}`)

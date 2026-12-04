@@ -1,7 +1,9 @@
 import type { Question } from './schema'
 
 // 公開問題は常に読む。手元専用（過去問）は開発サーバ時のみ読む。
-// import.meta.env.DEV は本番ビルドで false に置換され、分岐ごと除去される。
+// eager: true の import は Vite が先頭へ巻き上げるため、分岐で除去されるわけではない。
+// 本番では import.meta.env.DEV が false になり、結果が使われなくなった副作用なしの JSON を
+// Rollup が tree-shake することで private が出力から外れる。最終的な安全網は scripts/check-dist.ts。
 const publicModules = import.meta.glob<Question[]>('../../data/questions/public/*.json', {
   eager: true,
   import: 'default',

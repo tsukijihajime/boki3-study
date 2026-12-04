@@ -16,7 +16,10 @@ const solvedOf = (done: string[]) => (ids: string[]) => ids.filter((i) => done.i
 
 describe('completionPercent', () => {
   it('分母 0 は 0%', () => expect(completionPercent(0, 0)).toBe(0));
-  it('途中は四捨五入', () => expect(completionPercent(1, 3)).toBe(33));
+  it('途中は切り捨て', () => expect(completionPercent(1, 3)).toBe(33));
+  it('199/200 は 99%（全問解くまで 100% にしない）', () => expect(completionPercent(199, 200)).toBe(99));
+  it('200/200 は 100%', () => expect(completionPercent(200, 200)).toBe(100));
+  it('1/300 は 0%', () => expect(completionPercent(1, 300)).toBe(0));
   it('全問は 100%', () => expect(completionPercent(2, 2)).toBe(100));
   it('不正値は 0..100 に丸める', () => {
     expect(completionPercent(5, 2)).toBe(100);

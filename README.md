@@ -102,6 +102,10 @@ order: 6
 仕組みと注意:
 
 - `data/questions/private/` は `.gitignore` 済みで、GitHub に上がらない。
-- private の問題は dev 起動時のみ読み込まれ、公開ビルド（`npm run build`）には入らない。混入があれば `check-dist` がビルドを失敗させる。
+- private の問題は dev 起動時のみ読み込まれ、公開ビルド（`npm run build`）には入らない。`check-dist` は、dist に `set: "private"` の印があれば常に、private ファイルが手元にあるときはその問題文・解説の混入も検出して失敗させる。CI には private ファイルが無いため、一次防御は `.gitignore`（と validate による set/フォルダの整合チェック）である。
 - 過去問を `data/questions/public/` に置いたり、`set: "public"` にしたりしないこと。
 - バックアップは本人が別途（OneDrive など）行う。このリポジトリでは保存されない。
+
+## 初回の GitHub 設定
+
+初めて公開するときは、リポジトリの Settings → Pages → Source を「GitHub Actions」に設定する。以後、デプロイ用ワークフロー（`.github/workflows/deploy.yml`）は `main` への push で起動する。

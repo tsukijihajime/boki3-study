@@ -67,8 +67,8 @@ export function validateQuestions(items: { file: string; data: unknown }[]): str
         if (typeof account !== 'string' || !ACCOUNTS.includes(account)) {
           err(`answer[${li}] の科目がリスト外: ${String(account)}`)
         }
-        if (typeof amount !== 'number' || !Number.isInteger(amount) || amount <= 0) {
-          err(`answer[${li}] の amount が正の整数ではない: ${String(amount)}`)
+        if (typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount <= 0) {
+          err(`answer[${li}] の amount が正の安全な整数ではない: ${String(amount)}`)
           linesOk = false
         }
         if (side === 'debit' || side === 'credit') {
@@ -77,7 +77,7 @@ export function validateQuestions(items: { file: string; data: unknown }[]): str
             err(`同じ科目が${side === 'debit' ? '借方' : '貸方'}に複数行ある（合算すること）: ${String(account)}`)
           }
           seenKeys.add(key)
-          if (typeof amount === 'number' && Number.isInteger(amount) && amount > 0) {
+          if (typeof amount === 'number' && Number.isSafeInteger(amount) && amount > 0) {
             if (side === 'debit') debit += amount
             else credit += amount
           }
@@ -92,5 +92,39 @@ export function validateQuestions(items: { file: string; data: unknown }[]): str
   for (const [id, files] of seen) {
     if (files.length > 1) errors.push(`id 重複: ${id} (${files.join(', ')})`)
   }
+  return errors
+}
+
+type Item = { file: string; data: unknown }
+
+function eachQuestion(items: Item[], fn: (file: string, id: string, q: Record<string, unknown>) => void) {
+  for (const { file, data } of items) {
+    if (!Array.isArray(data)) continue
+    data.forEach((raw, idx) => {
+      if (isObj(raw)) fn(file, isStr(raw.id) ? raw.id : `(index ${idx})`, raw)
+    })
+  }
+}
+
+/** public/ 配下は set:"public"、private/ 配下は set:"private" であること（check-dist の印を保証する）。 */
+export function checkSetFolder(items: Item[]): string[] {
+  const errors: string[] = []
+  eachQuestion(items, (file, id, q) => {
+    const expected = file.startsWith('public/') ? 'public' : file.startsWith('private/') ? 'private' : null
+    if (expected && q.set !== expected) {
+      errors.push(`${file} ${id}: ${expected} フォルダの問題は set が "${expected}" でなければならない（現在: ${String(q.set)}）`)
+    }
+  })
+  return errors
+}
+
+/** 各問題の chapter が解説の章 ID として存在すること。 */
+export function checkChapters(items: Item[], chapterIds: ReadonlySet<string>): string[] {
+  const errors: string[] = []
+  eachQuestion(items, (file, id, q) => {
+    if (isStr(q.chapter) && !chapterIds.has(q.chapter)) {
+      errors.push(`${file} ${id}: 未知の chapter: ${q.chapter}`)
+    }
+  })
   return errors
 }

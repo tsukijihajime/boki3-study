@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateQuestions } from '../src/lib/schema'
+import { validateQuestions, checkSetFolder, checkChapters } from '../src/lib/schema'
 
 const q = (overrides: Record<string, unknown> = {}) => ({
   id: 'q-001',
@@ -95,5 +95,56 @@ describe('validateQuestions', () => {
     ])
     expect(errors.length).toBeGreaterThanOrEqual(1)
     expect(errors.join('\n')).toContain('仕入')
+  })
+})
+
+describe('amount の安全整数チェック', () => {
+  it('1e21 はエラー', () => {
+    const errors = run([
+      q({
+        answer: [
+          { side: 'debit', account: '仕入', amount: 1e21 },
+          { side: 'credit', account: '現金', amount: 1e21 },
+        ],
+      }),
+    ])
+    expect(errors.some((e) => e.includes('amount'))).toBe(true)
+  })
+})
+
+describe('checkSetFolder', () => {
+  it('public フォルダの set:"private" はエラー（ファイル名と id を含む）', () => {
+    const e = checkSetFolder([{ file: 'public/a.json', data: [q({ set: 'private' })] }])
+    expect(e).toHaveLength(1)
+    expect(e[0]).toContain('public/a.json')
+    expect(e[0]).toContain('q-001')
+  })
+  it('private フォルダの set:"public" はエラー', () => {
+    expect(checkSetFolder([{ file: 'private/a.json', data: [q({ set: 'public' })] }])).toHaveLength(1)
+  })
+  it('一致していればエラーなし', () => {
+    expect(
+      checkSetFolder([
+        { file: 'public/a.json', data: [q()] },
+        { file: 'private/b.json', data: [q({ id: 'q-002', set: 'private' })] },
+      ]),
+    ).toEqual([])
+  })
+})
+
+describe('checkChapters', () => {
+  it('未知の章はエラー（ファイル・id・章を含む）', () => {
+    const e = checkChapters([{ file: 'public/a.json', data: [q({ chapter: 'nope' })] }], new Set(['現金預金']))
+    expect(e).toHaveLength(1)
+    expect(e[0]).toContain('public/a.json')
+    expect(e[0]).toContain('q-001')
+    expect(e[0]).toContain('nope')
+  })
+  it('private の問題にも同じ規則を適用する', () => {
+    const e = checkChapters([{ file: 'private/a.json', data: [q({ set: 'private', chapter: 'x' })] }], new Set(['現金預金']))
+    expect(e).toHaveLength(1)
+  })
+  it('既知の章ならエラーなし', () => {
+    expect(checkChapters([{ file: 'public/a.json', data: [q()] }], new Set(['現金預金']))).toEqual([])
   })
 })

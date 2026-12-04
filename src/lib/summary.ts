@@ -10,10 +10,10 @@ export const STEP_TITLES: Record<number, string> = {
   4: '総合演習',
 }
 
-/** 完了率(%)。分母 0・不正値は 0、上限 100。 */
+/** 完了率(%)。切り捨て（100% は全問達成時のみ）。分母 0・不正値は 0、上限 100。 */
 export function completionPercent(solved: number, total: number): number {
   if (!Number.isFinite(solved) || !Number.isFinite(total) || total <= 0) return 0
-  return Math.min(100, Math.max(0, Math.round((solved / total) * 100)))
+  return Math.min(100, Math.max(0, Math.floor((solved / total) * 100)))
 }
 
 /** ステップ 1〜4 を常に返す。完了率は「1 度でも正解した問題数 / 問題数」。 */

@@ -25,5 +25,6 @@ export default defineConfig({
       { text: '進捗', link: '/progress' },
     ],
     sidebar,
+    search: { provider: 'local' },
   },
 })
