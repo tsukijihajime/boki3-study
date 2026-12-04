@@ -1,0 +1,107 @@
+[
+  {
+    "id": "step1-ch1-001",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "文房具店を営む会社を設立し、株式を発行して、株主から現金 1,200,000 円の出資を受けた。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "現金",
+        "amount": 1200000
+      },
+      {
+        "side": "credit",
+        "account": "資本金",
+        "amount": 1200000
+      }
+    ],
+    "explanation": "現金（資産）が増えたので借方に記入します。株主からの出資は資本金（純資産）の増加なので貸方に記入します。出資は返済する義務がないため、借入金（負債）ではありません。",
+    "reviewed": false
+  },
+  {
+    "id": "step1-ch1-002",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "取引銀行から 400,000 円を借り入れ、全額が普通預金口座に入金された。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "普通預金",
+        "amount": 400000
+      },
+      {
+        "side": "credit",
+        "account": "借入金",
+        "amount": 400000
+      }
+    ],
+    "explanation": "普通預金（資産）が増えたので借方に記入します。借りたお金は将来返す義務があるため借入金（負債）の増加として貸方に記入します。お金が入っても、もうけ（収益）ではない点に注意しましょう。",
+    "reviewed": false
+  },
+  {
+    "id": "step1-ch1-003",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "店頭でノートとペンのセットを 13,500 円で販売し、代金は現金で受け取った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "現金",
+        "amount": 13500
+      },
+      {
+        "side": "credit",
+        "account": "売上",
+        "amount": 13500
+      }
+    ],
+    "explanation": "現金（資産）の増加は借方、商品の販売による売上（収益）の発生は貸方に記入します。",
+    "reviewed": false
+  },
+  {
+    "id": "step1-ch1-004",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "店舗の今月分の電気料金 8,200 円を現金で支払った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "水道光熱費",
+        "amount": 8200
+      },
+      {
+        "side": "credit",
+        "account": "現金",
+        "amount": 8200
+      }
+    ],
+    "explanation": "電気料金は水道光熱費（費用）です。費用の発生は借方に、現金（資産）の減少は貸方に記入します。",
+    "reviewed": false
+  },
+  {
+    "id": "step1-ch1-005",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "事務作業用のパソコン 1 台を 162,000 円で購入し、代金は現金で支払った。",
+    "answer": [
+      {
+        "side": "debit",
+        "account": "備品",
+        "amount": 162000
+      },
+      {
+        "side": "credit",
+        "account": "現金",
+        "amount": 162000
+      }
+    ],
+    "explanation": "パソコンは長く使う設備なので、費用ではなく備品（資産）です。備品の増加は借方、現金（資産）の減少は貸方に記入します。資産が別の資産に置き換わっただけで、もうけにも損にもなりません。",
+    "reviewed": false
+  }
+]
