@@ -1,0 +1,22 @@
+{
+  "name": "boki3-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev site",
+    "build": "npm run validate && vitepress build site && npm run check-dist",
+    "validate": "echo validate: not implemented yet",
+    "check-dist": "echo check-dist: not implemented yet",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}
