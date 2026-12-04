@@ -10,5 +10,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["src/**/*", "scripts/**/*", "tests/**/*", "site/.vitepress/config.ts", "vitest.config.ts"]
+  "include": ["src/**/*", "scripts/**/*", "tests/**/*", "site/.vitepress/config.ts", "site/.vitepress/theme/**/*","vitest.config.ts"]
 }
