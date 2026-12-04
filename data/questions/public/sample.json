@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sample-001",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "商品 50,000 円を現金で売り上げた。",
+    "answer": [
+      { "side": "debit", "account": "現金", "amount": 50000 },
+      { "side": "credit", "account": "売上", "amount": 50000 }
+    ],
+    "explanation": "現金（資産）の増加は借方、売上（収益）の発生は貸方に記入する。",
+    "reviewed": false
+  },
+  {
+    "id": "sample-002",
+    "set": "public",
+    "chapter": "step1-ch1",
+    "type": "journal",
+    "text": "商品 30,000 円を掛けで仕入れた。",
+    "answer": [
+      { "side": "debit", "account": "仕入", "amount": 30000 },
+      { "side": "credit", "account": "買掛金", "amount": 30000 }
+    ],
+    "explanation": "仕入（費用）の発生は借方、買掛金（負債）の増加は貸方に記入する。",
+    "reviewed": false
+  }
+]

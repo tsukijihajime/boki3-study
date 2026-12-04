@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vitepress dev site",
     "build": "npm run validate && vitepress build site && npm run check-dist",
-    "validate": "echo validate: not implemented yet",
-    "check-dist": "echo check-dist: not implemented yet",
+    "validate": "tsx scripts/validate-questions.ts",
+    "check-dist": "tsx scripts/check-dist.ts",
     "test": "vitest run"
   },
   "devDependencies": {
