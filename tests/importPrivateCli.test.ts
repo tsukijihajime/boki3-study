@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -14,7 +14,7 @@ const priv = () => join(work, 'data/questions/private')
 const HEADER = 'id,chapter,text,side,account,amount,explanation,reviewed\n'
 const GOOD = (id: string) => `${HEADER}${id},step1-ch2,架空問題,借方,現金,100,解説,true\n${id},,,貸方,売上,100,,\n`
 
-const run = () => spawnSync(process.execPath, [tsxCli, script], { cwd: work, encoding: 'utf8' })
+const run = () => spawnSync(process.execPath, [tsxCli, script], { cwd: work, encoding: 'utf8', timeout: 15000 })
 const put = (rel: string, body: string) => {
   const p = join(work, rel)
   mkdirSync(dirname(p), { recursive: true })
@@ -26,6 +26,9 @@ beforeEach(() => {
   put('site/steps/step1/ch2.md', '---\nchapter: step1-ch2\ntitle: t\norder: 1\n---\n# t\n')
 })
 afterEach(() => rmSync(work, { recursive: true, force: true }))
+
+// tsx を子プロセスで起動するため、このファイルだけタイムアウトを延ばす
+vi.setConfig({ testTimeout: 20000 })
 
 describe('import-private CLI', () => {
   it('正常: JSON を書き出し、問題文は出力に出ない', () => {
@@ -105,5 +108,22 @@ describe('import-private CLI', () => {
     mkdirSync(join(priv(), 'csv/dir.csv'), { recursive: true })
     put('data/questions/private/csv/a.csv', GOOD('p-1'))
     expect(run().status).toBe(0)
+  })
+
+  it('ヘッダのみの CSV は非ゼロ終了', () => {
+    put('data/questions/private/csv/a.csv', HEADER)
+    const r = run()
+    expect(r.status).toBe(1)
+    expect(r.stderr).toContain('データ行がありません')
+  })
+
+  it('出力先がフォルダなら、スタックトレースを出さず非ゼロ終了し一時ファイルを残さない', () => {
+    mkdirSync(join(priv(), 'a.json'), { recursive: true })
+    put('data/questions/private/csv/a.csv', GOOD('p-1'))
+    const r = run()
+    expect(r.status).toBe(1)
+    expect(r.stderr).toContain('書き出しに失敗')
+    expect(r.stderr).not.toContain('at ')
+    expect(readdirSync(priv()).filter((n) => n.endsWith('.tmp'))).toEqual([])
   })
 })

@@ -125,9 +125,14 @@ function parseReviewed(raw: string): boolean | null {
 }
 
 /** 勘定科目など、ユーザーが直すために値が必要なものだけ表示する。長い値（問題文の混入など）は伏せる。 */
-const shortValue = (v: string) => (v.length > 20 ? '(長すぎるため非表示)' : v)
+const HIDDEN = '(長すぎるため非表示)'
+// 勘定科目は ACCOUNTS の最長（12 文字）を超えたら伏せる
+const ACCOUNT_SHOW_MAX = 12
 
-const MAX_ID_LENGTH = 20
+// id は 40 文字まで許可。ただしメッセージに埋め込むのは 20 文字以下のときだけ
+const MAX_ID_LENGTH = 40
+const ID_SHOW_MAX = 20
+const showId = (id: string) => (id.length > ID_SHOW_MAX ? HIDDEN : id)
 
 type TextField = 'chapter' | 'text' | 'explanation'
 
@@ -161,6 +166,7 @@ export function csvToQuestions(
   // 既知の列名以外の値はヘッダでない行（データ行）の可能性があるため、値は出さず位置だけ示す
   const colLabel = (h: string, idx: number) => (known.includes(h) ? h : `左から ${idx + 1} 番目`)
   header.forEach((h, idx) => {
+    if (h === '') return // 末尾の ,, 等による空の列名は無視する
     if (col.has(h)) errors.push(`${fileLabel} 行1: 列名が重複している: ${colLabel(h, idx)}`)
     else col.set(h, idx)
   })
@@ -183,6 +189,10 @@ export function csvToQuestions(
     if (r.every((c) => c.trim() === '')) return // 空行は読み飛ばす
     if (r.slice(header.length).some((c) => c.trim() !== '')) {
       errors.push(`${fileLabel} 行${rowNo}: ヘッダより列数が多い（列ずれの可能性）`)
+      return
+    }
+    if (header.some((h, idx) => h === '' && (r[idx] ?? '').trim() !== '')) {
+      errors.push(`${fileLabel} 行${rowNo}: 列名のない列に値がある（列ずれの可能性）`)
       return
     }
     const id = norm(get(r, 'id'))
@@ -209,7 +219,7 @@ export function csvToQuestions(
     }
     const draft = d
     const fail = (msg: string) => {
-      errors.push(`${fileLabel} 行${rowNo} ${id}: ${msg}`)
+      errors.push(`${fileLabel} 行${rowNo} ${showId(id)}: ${msg}`)
       draft.hasRowError = true
     }
 
@@ -239,9 +249,10 @@ export function csvToQuestions(
     if (accountRaw === '') {
       fail('account が空')
     } else if (!ACCOUNTS.includes(accountRaw)) {
-      const near = nearestAccount(accountRaw)
+      const hidden = accountRaw.length > ACCOUNT_SHOW_MAX
+      const near = hidden ? null : nearestAccount(accountRaw)
       fail(
-        `勘定科目がリスト外: ${shortValue(accountRaw)}（src/lib/accounts.ts に追加が必要か、表記ゆれの可能性${near ? `。候補: ${near}` : ''}）`,
+        `勘定科目がリスト外: ${hidden ? HIDDEN : accountRaw}（src/lib/accounts.ts に追加が必要か、表記ゆれの可能性${near ? `。候補: ${near}` : ''}）`,
       )
     }
 
@@ -253,11 +264,15 @@ export function csvToQuestions(
     }
   })
 
+  if (drafts.size === 0 && errors.length === 0) {
+    return { questions: [], errors: [`${fileLabel}: データ行がありません（ヘッダのみ）`] }
+  }
+
   const questions: Question[] = []
   for (const d of drafts.values()) {
     for (const field of ['chapter', 'text', 'explanation'] as const) {
       if (d.value[field] === '') {
-        errors.push(`${fileLabel} ${d.id}: ${field} が空（行${d.firstRow}〜）`)
+        errors.push(`${fileLabel} ${showId(d.id)}: ${field} が空（行${d.firstRow}〜）`)
         d.hasRowError = true
       }
     }

@@ -126,17 +126,32 @@ for (const n of listFiles(privateDir, '.json')) {
 }
 
 mkdirSync(privateDir, { recursive: true })
+// 一時ファイル名にプロセス ID を含める。同名が既にあれば削除せず失敗扱いにする（書き出し前に全件確認）
+const tmpOf = (name: string) => join(privateDir, `.${name}.${process.pid}.tmp`)
+for (const o of outputs) {
+  if (existsSync(tmpOf(o.name))) {
+    console.error(`${o.name}: 一時ファイル ${basename(tmpOf(o.name))} が既にあるため書き出せない。内容を確認して手動で削除すること。`)
+    failed = true
+  }
+}
+if (failed) {
+  console.error('import:private: エラーがあるため何も書き出していない。')
+  process.exit(1)
+}
+
 let total = 0
 for (const o of outputs) {
   if (existsSync(o.path)) console.log(`上書き: ${o.name}`)
   // 一時ファイルに書いてから置き換える（書き込み途中の失敗で既存 JSON を壊さない）
-  const tmp = join(privateDir, `.${o.name}.tmp`)
+  const tmp = tmpOf(o.name)
   try {
-    writeFileSync(tmp, JSON.stringify(o.questions, null, 2) + '\n', 'utf8')
+    writeFileSync(tmp, JSON.stringify(o.questions, null, 2) + '\n', { encoding: 'utf8', flag: 'wx' })
     renameSync(tmp, o.path)
   } catch (e) {
-    rmSync(tmp, { force: true })
-    throw e
+    if ((e as NodeJS.ErrnoException).code !== 'EEXIST') rmSync(tmp, { force: true })
+    // スタックトレースは出さない（パスや内容の漏えい防止）
+    console.error(`${o.name}: 書き出しに失敗（${(e as NodeJS.ErrnoException).code ?? 'unknown'}）。`)
+    process.exit(1)
   }
   console.log(`${o.name}: ${o.questions.length}問を書き出した`)
   total += o.questions.length

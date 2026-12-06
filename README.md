@@ -99,7 +99,8 @@ Excel などで過去問を整形して CSV にし、変換ツールで問題 JS
 
 1. Excel で縦持ち形式の表を作る（1 行 = 仕訳の 1 行）。雛形は [docs/private-import-template.csv](docs/private-import-template.csv)。
    - 列名（1 行目）: `id, chapter, text, side, account, amount, explanation, reviewed`（`reviewed` は省略可。省略時は未確認）
-   - `id` が同じ行を 1 問にまとめる。`chapter`・`text`・`explanation` は 1 行目だけに書けばよい
+   - 列名は英語の `id, chapter, text, ...` のまま使う（「問題文」など日本語にすると「ヘッダ行が無い可能性があります」と出る）
+   - `id` は 40 文字以内。`id` が同じ行を 1 問にまとめる。`chapter`・`text`・`explanation` は 1 行目だけに書けばよい
    - `side` は「借方」「貸方」（`debit` / `credit` も可）
    - `account` は `src/lib/accounts.ts` の勘定科目名と同じ表記で書く（無い科目はエラーになる）
    - `amount` は「1,000」「¥1,000」「1000円」のいずれでもよい（正の整数）

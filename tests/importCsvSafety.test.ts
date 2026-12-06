@@ -96,6 +96,51 @@ describe('金額・reviewed・列数・id の検証', () => {
       'x.csv',
     )
     expect(questions.map((q) => q.id)).toEqual(['A1'])
-    expect(errorsOf([H, row('x'.repeat(21), 'step1-ch2', 'T', '借方', '現金', '1', 'E', '')])).toContain('id が 20 文字を超えている')
+    expect(errorsOf([H, row('x'.repeat(41), 'step1-ch2', 'T', '借方', '現金', '1', 'E', '')])).toContain('id が 40 文字を超えている')
   })
 })
+
+describe('伏せ字のしきい値・空列名・データ行0', () => {
+  const FRAG = '商品を掛けで販売し代金は後日' // 13 文字以上の問題文断片
+  const base = ['a', 'step1-ch2', 'T', '借方', '現金', '100', 'E', '']
+  const pair = (r: string[]) => [r, ['a', '', '', '貸方', '売上', '100', '', '']]
+
+  it('13文字以上の断片は科目・chapter として出ない。12文字以下は科目名として出る', () => {
+    expect(FRAG.length).toBeGreaterThan(12)
+    const acc = csvToQuestions([H, ...pair(base.map((v, k) => (k === 4 ? FRAG : v)))], 'x.csv').errors.join('\n')
+    expect(acc).toContain('(長すぎるため非表示)')
+    expect(acc).not.toContain('商品を掛け')
+    const { questions } = csvToQuestions([H, ...pair(base.map((v, k) => (k === 1 ? FRAG : v)))], 'x.csv')
+    const ch = checkChapters([{ file: 'x.csv', data: questions }], new Set(['step1-ch2'])).join('\n')
+    expect(ch).toContain('(長すぎるため非表示)')
+    expect(ch).not.toContain('商品を掛け')
+    expect(errorsOf([H, ...pair(base.map((v, k) => (k === 4 ? '現金預' : v)))])).toContain('現金預')
+  })
+
+  it('id は 40 文字まで許可し、21 文字以上の id はメッセージで伏せる', () => {
+    const longId = 'あ'.repeat(30)
+    const r = csvToQuestions([H, [longId, 'step1-ch2', 'T', '借方', '現金', 'x', 'E', ''], [longId, '', '', '貸方', '売上', '1', '', '']], 'x.csv')
+    expect(r.errors.join('')).not.toContain(longId)
+    expect(r.errors.join('')).toContain('列 amount')
+    const ok = csvToQuestions([H, [longId, 'step1-ch2', 'T', '借方', '現金', '1', 'E', ''], [longId, '', '', '貸方', '売上', '1', '', '']], 'x.csv')
+    expect(ok.errors).toEqual([])
+  })
+
+  it('ヘッダ末尾の空の列名（,,）は無視し、BOM+CRLF の CSV が通る', () => {
+    const csv = '﻿' + [`${H.join(',')},,`, 'a,step1-ch2,T,借方,現金,100,E,,,', 'a,,,貸方,売上,100,,,,'].join('\r\n') + '\r\n'
+    const r = csvToQuestions(parseCsv(csv), 'x.csv')
+    expect(r.errors).toEqual([])
+    expect(r.questions).toHaveLength(1)
+  })
+
+  it('空の列名の位置に値があるデータ行はエラー', () => {
+    const e = errorsOf([[...H, ''], [...base, '混入']])
+    expect(e).toContain('列名のない列に値がある')
+    expect(e).not.toContain('混入')
+  })
+
+  it('ヘッダのみでデータ行が無ければエラー', () => {
+    expect(csvToQuestions([H], 'x.csv').errors.join('')).toContain('データ行がありません')
+    expect(csvToQuestions([H, ['', '', '', '', '', '', '', '']], 'x.csv').errors.join('')).toContain('データ行がありません')
+  })
+});

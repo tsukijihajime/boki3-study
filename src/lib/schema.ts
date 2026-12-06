@@ -13,6 +13,9 @@ export type Question = {
   reviewed: boolean
 }
 
+/** メッセージに埋め込む id。長い id（列ずれで本文が入った可能性）は伏せる。 */
+export const showId = (id: string) => (id.length > 20 ? '(長すぎるため非表示)' : id)
+
 const isObj = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -33,7 +36,7 @@ export function validateQuestions(items: { file: string; data: unknown }[]): str
         return
       }
       const id = isStr(raw.id) ? raw.id : `(index ${idx})`
-      const err = (msg: string) => errors.push(`${file} ${id}: ${msg}`)
+      const err = (msg: string) => errors.push(`${file} ${showId(id)}: ${msg}`)
 
       if (!isStr(raw.id)) err('id が文字列ではない')
       else seen.set(raw.id, [...(seen.get(raw.id) ?? []), file])
@@ -112,7 +115,7 @@ export function checkSetFolder(items: Item[]): string[] {
   eachQuestion(items, (file, id, q) => {
     const expected = file.startsWith('public/') ? 'public' : file.startsWith('private/') ? 'private' : null
     if (expected && q.set !== expected) {
-      errors.push(`${file} ${id}: ${expected} フォルダの問題は set が "${expected}" でなければならない（現在: ${String(q.set)}）`)
+      errors.push(`${file} ${showId(id)}: ${expected} フォルダの問題は set が "${expected}" でなければならない（現在: ${String(q.set)}）`)
     }
   })
   return errors
@@ -124,8 +127,8 @@ export function checkChapters(items: Item[], chapterIds: ReadonlySet<string>): s
   eachQuestion(items, (file, id, q) => {
     if (isStr(q.chapter) && !chapterIds.has(q.chapter)) {
       // 列ずれ等で問題文が chapter に入っていても、長い値はログへ出さない
-      const shown = q.chapter.length > 20 ? '(長すぎるため非表示)' : q.chapter
-      errors.push(`${file} ${id}: 未知の chapter: ${shown}`)
+      const shown = q.chapter.length > 12 ? '(長すぎるため非表示)' : q.chapter
+      errors.push(`${file} ${showId(id)}: 未知の chapter: ${shown}`)
     }
   })
   return errors
