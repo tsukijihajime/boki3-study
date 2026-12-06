@@ -7,6 +7,7 @@
     "dev": "vitepress dev site",
     "build": "npm run validate && vitepress build site && npm run check-dist",
     "validate": "tsx scripts/validate-questions.ts",
+    "import:private": "tsx scripts/import-private.ts",
     "check-dist": "tsx scripts/check-dist.ts",
     "test": "vitest run"
   },

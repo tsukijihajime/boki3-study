@@ -95,16 +95,29 @@ order: 6
 
 過去問や市販教材の問題は著作物であり、**公開してはならない**。手元の開発サーバーでだけ使う。
 
-1. `data/questions/private/` を作り、`*.json` を置く（形式は上記と同じ）。
-2. 各問題は `"set": "private"` にする。
-3. `npm run dev` で起動すると読み込まれる。
+Excel などで過去問を整形して CSV にし、変換ツールで問題 JSON にする。
+
+1. Excel で縦持ち形式の表を作る（1 行 = 仕訳の 1 行）。雛形は [docs/private-import-template.csv](docs/private-import-template.csv)。
+   - 列名（1 行目）: `id, chapter, text, side, account, amount, explanation, reviewed`（`reviewed` は省略可。省略時は未確認）
+   - `id` が同じ行を 1 問にまとめる。`chapter`・`text`・`explanation` は 1 行目だけに書けばよい
+   - `side` は「借方」「貸方」（`debit` / `credit` も可）
+   - `account` は `src/lib/accounts.ts` の勘定科目名と同じ表記で書く（無い科目はエラーになる）
+   - `amount` は「1,000」「¥1,000」「1000円」のいずれでもよい（正の整数）
+   - `chapter` は `site/steps` の各章 frontmatter の `chapter`（例: `step1-ch2`）
+   - `reviewed` は確認済みなら `true`
+2. 「CSV UTF-8（コンマ区切り）」で `data/questions/private/csv/` に保存する（フォルダが無ければ作る）。
+3. `npm run import:private` を実行する。`csv/foo.csv` が `data/questions/private/foo.json` に変換される。エラーがあるとファイルごとにエラー一覧を表示し、何も書き出さない。
+4. `npm run dev` で起動すると、ドリルの「手元専用」に出題される。
 
 仕組みと注意:
 
 - `data/questions/private/` は `.gitignore` 済みで、GitHub に上がらない。
 - private の問題は dev 起動時のみ読み込まれ、公開ビルド（`npm run build`）には入らない。`check-dist` は、dist に `set: "private"` の印があれば常に、private ファイルが手元にあるときはその問題文・解説の混入も検出して失敗させる。CI には private ファイルが無いため、一次防御は `.gitignore`（と validate による set/フォルダの整合チェック）である。
 - 過去問を `data/questions/public/` に置いたり、`set: "public"` にしたりしないこと。
+- CSV と変換後の JSON はどちらも `data/questions/private/` 配下にあり、`.gitignore` 済みで GitHub に上がらない。
 - バックアップは本人が別途（OneDrive など）行う。このリポジトリでは保存されない。
+- 変換ツールは問題文・解説を画面（標準出力）に表示しない。
+- 過去問は権利者の著作物なので、公開しない（`data/questions/public/` に置かない、共有しない）。
 
 ## 初回の GitHub 設定
 
