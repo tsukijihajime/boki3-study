@@ -104,9 +104,10 @@ Excel などで過去問を整形して CSV にし、変換ツールで問題 JS
    - `account` は `src/lib/accounts.ts` の勘定科目名と同じ表記で書く（無い科目はエラーになる）
    - `amount` は「1,000」「¥1,000」「1000円」のいずれでもよい（正の整数）
    - `chapter` は `site/steps` の各章 frontmatter の `chapter`（例: `step1-ch2`）
-   - `reviewed` は確認済みなら `true`
+   - `reviewed` は `true` / `TRUE` / `1`（確認済み）、`false` / `FALSE` / `0` / 空（未確認）のみ。それ以外はエラー。同じ `id` の複数行のうち 1 行でも `true` なら、その問題は確認済みになる（OR）
+   - ヘッダより右に値のある行はエラー（列ずれの検出）
 2. 「CSV UTF-8（コンマ区切り）」で `data/questions/private/csv/` に保存する（フォルダが無ければ作る）。
-3. `npm run import:private` を実行する。`csv/foo.csv` が `data/questions/private/foo.json` に変換される。エラーがあるとファイルごとにエラー一覧を表示し、何も書き出さない。
+3. `npm run import:private` を実行する。`csv/foo.csv` が `data/questions/private/foo.json` に変換される。エラーがあるとファイルごとにエラー一覧を表示し、何も書き出さない。`id` が `data/questions/public/` や他の private の JSON と重複する場合もエラーになる。
 4. `npm run dev` で起動すると、ドリルの「手元専用」に出題される。
 
 仕組みと注意:
@@ -116,7 +117,9 @@ Excel などで過去問を整形して CSV にし、変換ツールで問題 JS
 - 過去問を `data/questions/public/` に置いたり、`set: "public"` にしたりしないこと。
 - CSV と変換後の JSON はどちらも `data/questions/private/` 配下にあり、`.gitignore` 済みで GitHub に上がらない。
 - バックアップは本人が別途（OneDrive など）行う。このリポジトリでは保存されない。
-- 変換ツールは問題文・解説を画面（標準出力）に表示しない。
+- 変換ツールは問題文・解説を画面（標準出力・標準エラー）に表示しない。エラー表示も、値は勘定科目名（20 文字以内）などに限る。
+- 変換すると、同名の既存 JSON は確認なしで上書きされる（`上書き: foo.json` と表示する）。直接 JSON を編集した場合は、変換前に退避すること。
+- CSV を削除・改名しても、以前に作った JSON は自動では消えない。CSV に対応しない JSON が残っていると変換時に警告を出す。不要なら `data/questions/private/` から手動で削除すること。
 - 過去問は権利者の著作物なので、公開しない（`data/questions/public/` に置かない、共有しない）。
 
 ## 初回の GitHub 設定

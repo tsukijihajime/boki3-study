@@ -5,12 +5,15 @@ import { validateQuestions, type JournalLine, type Question } from './schema'
  * RFC4180 準拠の最小 CSV パーサ。
  * ダブルクォート内の改行・カンマ・"" エスケープに対応し、BOM を除去し、CRLF/LF の両方を受け付ける。
  */
+export class CsvParseError extends Error {}
+
 export function parseCsv(text: string): string[][] {
   const src = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text
   const rows: string[][] = []
   let row: string[] = []
   let cell = ''
   let inQuotes = false
+  let quoteStartRow = 1
   let i = 0
   const endCell = () => {
     row.push(cell)
@@ -40,6 +43,7 @@ export function parseCsv(text: string): string[][] {
     }
     if (c === '"' && cell === '') {
       inQuotes = true
+      quoteStartRow = rows.length + 1
       i++
     } else if (c === ',') {
       endCell()
@@ -55,6 +59,8 @@ export function parseCsv(text: string): string[][] {
       i++
     }
   }
+  // 引用符が閉じていない（内容はメッセージに含めない）
+  if (inQuotes) throw new CsvParseError(`引用符が閉じていません（行 ${quoteStartRow} 付近）`)
   // 末尾に改行がないデータの最終行を確定する（空なら行を作らない）
   if (cell !== '' || row.length > 0) endRow()
   return rows
@@ -74,9 +80,10 @@ function normalizeSide(raw: string): 'debit' | 'credit' | null {
 
 /** 「1,000」「¥1,000」「1000円」などを正の安全な整数へ。不正なら null。 */
 function normalizeAmount(raw: string): number | null {
-  const v = norm(raw).replace(/[¥円,\s]/g, '')
-  if (!/^\d+$/.test(v)) return null
-  const n = Number(v)
+  const v = norm(raw).replace(/[¥円\s]/g, '')
+  // 桁区切りのカンマは 3 桁ごとの正しい位置だけ許す
+  if (!/^\d+$/.test(v) && !/^\d{1,3}(,\d{3})+$/.test(v)) return null
+  const n = Number(v.replace(/,/g, ''))
   return Number.isSafeInteger(n) && n > 0 ? n : null
 }
 
@@ -109,7 +116,18 @@ export function nearestAccount(name: string): string | null {
   return bestDist <= 2 ? best : null
 }
 
-const isTrue = (raw: string) => ['true', '1'].includes(norm(raw).toLowerCase())
+/** reviewed 列: true/TRUE/1 は true、false/FALSE/0/空は false、それ以外は null（不正）。 */
+function parseReviewed(raw: string): boolean | null {
+  const v = norm(raw).toLowerCase()
+  if (v === 'true' || v === '1') return true
+  if (v === 'false' || v === '0' || v === '') return false
+  return null
+}
+
+/** 勘定科目など、ユーザーが直すために値が必要なものだけ表示する。長い値（問題文の混入など）は伏せる。 */
+const shortValue = (v: string) => (v.length > 20 ? '(長すぎるため非表示)' : v)
+
+const MAX_ID_LENGTH = 20
 
 type TextField = 'chapter' | 'text' | 'explanation'
 
@@ -139,17 +157,22 @@ export function csvToQuestions(
 
   const header = rows[0].map(norm)
   const col = new Map<string, number>()
+  const known: readonly string[] = [...REQUIRED_COLUMNS, ...OPTIONAL_COLUMNS]
+  // 既知の列名以外の値はヘッダでない行（データ行）の可能性があるため、値は出さず位置だけ示す
+  const colLabel = (h: string, idx: number) => (known.includes(h) ? h : `左から ${idx + 1} 番目`)
   header.forEach((h, idx) => {
-    if (col.has(h)) errors.push(`${fileLabel} 行1: 列名が重複している: ${h}`)
+    if (col.has(h)) errors.push(`${fileLabel} 行1: 列名が重複している: ${colLabel(h, idx)}`)
     else col.set(h, idx)
   })
-  const known: readonly string[] = [...REQUIRED_COLUMNS, ...OPTIONAL_COLUMNS]
+  if (!REQUIRED_COLUMNS.some((name) => col.has(name))) {
+    return { questions: [], errors: [`${fileLabel} 行1: ヘッダ行が無い可能性があります（必須の列名が 1 つも見つからない）`] }
+  }
   for (const name of REQUIRED_COLUMNS) {
     if (!col.has(name)) errors.push(`${fileLabel} 行1: 必須の列がない: ${name}`)
   }
-  for (const h of header) {
-    if (h !== '' && !known.includes(h)) errors.push(`${fileLabel} 行1: 未知の列名: ${h}`)
-  }
+  header.forEach((h, idx) => {
+    if (h !== '' && !known.includes(h)) errors.push(`${fileLabel} 行1: 未知の列（左から ${idx + 1} 番目）`)
+  })
   if (errors.length > 0) return { questions: [], errors }
 
   const get = (r: string[], name: string) => (r[col.get(name) as number] ?? '').trim()
@@ -158,9 +181,17 @@ export function csvToQuestions(
   rows.slice(1).forEach((r, k) => {
     const rowNo = k + 2
     if (r.every((c) => c.trim() === '')) return // 空行は読み飛ばす
-    const id = get(r, 'id')
+    if (r.slice(header.length).some((c) => c.trim() !== '')) {
+      errors.push(`${fileLabel} 行${rowNo}: ヘッダより列数が多い（列ずれの可能性）`)
+      return
+    }
+    const id = norm(get(r, 'id'))
     if (id === '') {
       errors.push(`${fileLabel} 行${rowNo}: id が空`)
+      return
+    }
+    if (id.length > MAX_ID_LENGTH) {
+      errors.push(`${fileLabel} 行${rowNo}: id が ${MAX_ID_LENGTH} 文字を超えている（列ずれの可能性）`)
       return
     }
     let d = drafts.get(id)
@@ -194,10 +225,15 @@ export function csvToQuestions(
       }
     }
 
-    if (col.has('reviewed') && isTrue(get(r, 'reviewed'))) draft.reviewed = true
+    // 同一 id の複数行の reviewed は OR（1 行でも true なら true）
+    if (col.has('reviewed')) {
+      const rv = parseReviewed(get(r, 'reviewed'))
+      if (rv === null) fail(`列 reviewed・行 ${rowNo} の値が不正（true/false/1/0/空のみ）`)
+      else if (rv) draft.reviewed = true
+    }
 
     const side = normalizeSide(get(r, 'side'))
-    if (side === null) fail(`side が不正（借方/貸方 または debit/credit）: ${get(r, 'side') || '(空)'}`)
+    if (side === null) fail(`列 side・行 ${rowNo} の値が不正（借方/貸方 または debit/credit）`)
 
     const accountRaw = norm(get(r, 'account'))
     if (accountRaw === '') {
@@ -205,12 +241,12 @@ export function csvToQuestions(
     } else if (!ACCOUNTS.includes(accountRaw)) {
       const near = nearestAccount(accountRaw)
       fail(
-        `勘定科目がリスト外: ${accountRaw}（src/lib/accounts.ts に追加が必要か、表記ゆれの可能性${near ? `。候補: ${near}` : ''}）`,
+        `勘定科目がリスト外: ${shortValue(accountRaw)}（src/lib/accounts.ts に追加が必要か、表記ゆれの可能性${near ? `。候補: ${near}` : ''}）`,
       )
     }
 
     const amount = normalizeAmount(get(r, 'amount'))
-    if (amount === null) fail(`amount が正の整数として読めない: ${get(r, 'amount') || '(空)'}`)
+    if (amount === null) fail(`列 amount・行 ${rowNo} の値が不正（正の整数のみ）`)
 
     if (side !== null && amount !== null && accountRaw !== '') {
       draft.answer.push({ side, account: accountRaw, amount })

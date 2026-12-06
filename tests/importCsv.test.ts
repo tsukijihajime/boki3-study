@@ -98,7 +98,7 @@ describe('csvToQuestions エラー', () => {
   })
   it('side が不正', () => {
     const e = errorsOf([H, ok('左', '仕入', '100'), row('e', '', '', '貸方', '現金', '100', '', '')])
-    expect(e).toContain('side が不正')
+    expect(e).toContain('列 side・行 2 の値が不正')
   })
   it('同一 id 内で text が食い違うとエラーにし、内容は出力しない', () => {
     const e = errorsOf([
@@ -120,7 +120,7 @@ describe('csvToQuestions エラー', () => {
   })
   it('必須列の欠落・未知の列・text/explanation 空を検出する', () => {
     expect(errorsOf([['id', 'chapter'], ['a', 'b']])).toContain('必須の列がない: text')
-    expect(errorsOf([[...H, 'reviewd'], [...ok('借方', '仕入', '1'), '']])).toContain('未知の列名: reviewd')
+    expect(errorsOf([[...H, 'reviewd'], [...ok('借方', '仕入', '1'), '']])).toContain('未知の列（左から 9 番目）')
     const e = errorsOf([
       H,
       row('e', 'step1-ch2', '', '借方', '仕入', '100', '', ''),

@@ -1,12 +1,23 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { csvToQuestions, parseCsv } from '../src/lib/importCsv'
+import { CsvParseError, csvToQuestions, parseCsv } from '../src/lib/importCsv'
 import { checkChapters, validateQuestions, type Question } from '../src/lib/schema'
 import { listChapters } from '../src/lib/chapters'
 
 // 手元専用の過去問 CSV（縦持ち）を問題 JSON へ変換する。
-// 問題文・解説は標準出力へ出さない（ログ経由の漏えい防止）。
-const privateDir = resolve('data/questions/private')
+// 問題文・解説は標準出力・標準エラーへ出さない（ログ経由の漏えい防止）。
+const questionsDir = resolve('data/questions')
+const privateDir = join(questionsDir, 'private')
+const publicDir = join(questionsDir, 'public')
 const csvDir = join(privateDir, 'csv')
 
 function guide(): never {
@@ -17,10 +28,17 @@ function guide(): never {
   process.exit(1)
 }
 
+/** ディレクトリ直下の通常ファイル名（フォルダ・symlink は除く）。 */
+function listFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isFile() && d.name.toLowerCase().endsWith(ext))
+    .map((d) => d.name)
+    .sort()
+}
+
 if (!existsSync(csvDir)) guide()
-const csvFiles = readdirSync(csvDir)
-  .filter((n) => n.toLowerCase().endsWith('.csv'))
-  .sort()
+const csvFiles = listFiles(csvDir, '.csv')
 if (csvFiles.length === 0) guide()
 
 const chapterIds = new Set(listChapters(resolve('site/steps')).map((c) => c.chapter))
@@ -34,7 +52,16 @@ for (const name of csvFiles) {
     failed = true
     continue
   }
-  const { questions, errors } = csvToQuestions(parseCsv(text), name)
+  let rows: string[][]
+  try {
+    rows = parseCsv(text)
+  } catch (e) {
+    if (!(e instanceof CsvParseError)) throw e
+    console.error(`${name}: ${e.message}`)
+    failed = true
+    continue
+  }
+  const { questions, errors } = csvToQuestions(rows, name)
   errors.push(...checkChapters([{ file: name, data: questions }], chapterIds))
   if (errors.length > 0) {
     console.error(`${name}: エラー ${errors.length} 件`)
@@ -50,15 +77,38 @@ for (const name of csvFiles) {
     failed = true
     continue
   }
+  if (existsSync(outPath) && lstatSync(outPath).isSymbolicLink()) {
+    console.error(`${name}: 出力先 ${stem}.json がシンボリックリンクのため処理しない`)
+    failed = true
+    continue
+  }
   outputs.push({ name: `${stem}.json`, path: outPath, questions })
 }
 
-// CSV 間の id 重複を検出する
+// id 重複の検出: 今回の出力 + public/*.json + 今回の出力対象でない既存の private/*.json
 if (!failed) {
-  const errors = validateQuestions(outputs.map((o) => ({ file: o.name, data: o.questions })))
-  if (errors.length > 0) {
-    for (const e of errors) console.error(`  ${e}`)
-    failed = true
+  const items: { file: string; data: unknown }[] = outputs.map((o) => ({ file: `private/${o.name}`, data: o.questions }))
+  const outNames = new Set(outputs.map((o) => o.name))
+  const others: [string, string][] = [
+    ...listFiles(publicDir, '.json').map((n): [string, string] => [`public/${n}`, join(publicDir, n)]),
+    ...listFiles(privateDir, '.json')
+      .filter((n) => !outNames.has(n))
+      .map((n): [string, string] => [`private/${n}`, join(privateDir, n)]),
+  ]
+  for (const [label, path] of others) {
+    try {
+      items.push({ file: label, data: JSON.parse(readFileSync(path, 'utf8')) })
+    } catch {
+      // 解析エラーの詳細には内容の断片が含まれうるため表示しない
+      console.error(`${label}: JSON の解析に失敗したため id 重複を確認できない`)
+      failed = true
+    }
+  }
+  if (!failed) {
+    for (const e of validateQuestions(items).filter((m) => m.startsWith('id 重複'))) {
+      console.error(`  ${e}`)
+      failed = true
+    }
   }
 }
 
@@ -67,11 +117,27 @@ if (failed) {
   process.exit(1)
 }
 
+// CSV に対応しない既存 JSON（古い CSV を消した後などに残る）は警告のみ
+const stems = new Set(csvFiles.map((n) => basename(n).replace(/\.csv$/i, '')))
+for (const n of listFiles(privateDir, '.json')) {
+  if (!stems.has(n.replace(/\.json$/, ''))) {
+    console.warn(`警告: CSV に対応しない既存 JSON: ${n}（残っています。不要なら手動で削除すること）`)
+  }
+}
+
 mkdirSync(privateDir, { recursive: true })
 let total = 0
 for (const o of outputs) {
   if (existsSync(o.path)) console.log(`上書き: ${o.name}`)
-  writeFileSync(o.path, JSON.stringify(o.questions, null, 2) + '\n', 'utf8')
+  // 一時ファイルに書いてから置き換える（書き込み途中の失敗で既存 JSON を壊さない）
+  const tmp = join(privateDir, `.${o.name}.tmp`)
+  try {
+    writeFileSync(tmp, JSON.stringify(o.questions, null, 2) + '\n', 'utf8')
+    renameSync(tmp, o.path)
+  } catch (e) {
+    rmSync(tmp, { force: true })
+    throw e
+  }
   console.log(`${o.name}: ${o.questions.length}問を書き出した`)
   total += o.questions.length
 }

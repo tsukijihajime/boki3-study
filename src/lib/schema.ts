@@ -123,7 +123,9 @@ export function checkChapters(items: Item[], chapterIds: ReadonlySet<string>): s
   const errors: string[] = []
   eachQuestion(items, (file, id, q) => {
     if (isStr(q.chapter) && !chapterIds.has(q.chapter)) {
-      errors.push(`${file} ${id}: 未知の chapter: ${q.chapter}`)
+      // 列ずれ等で問題文が chapter に入っていても、長い値はログへ出さない
+      const shown = q.chapter.length > 20 ? '(長すぎるため非表示)' : q.chapter
+      errors.push(`${file} ${id}: 未知の chapter: ${shown}`)
     }
   })
   return errors
