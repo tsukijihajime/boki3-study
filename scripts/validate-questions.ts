@@ -28,7 +28,22 @@ for (const f of walk(root)) {
     if (file.startsWith('private/mock/')) mockItems.push({ file, data })
     else items.push({ file, data })
   } catch (e) {
-    errors.push(`${file}: JSON の解析に失敗: ${(e as Error).message}`)
+    // private 配下は本文が混ざりうるため e.message を出さず、位置情報のみ示す
+    if (file.startsWith('private/')) {
+      const msg = (e as Error).message
+      const lc = /line (\d+) column (\d+)/.exec(msg)
+      const pos = /position (\d+)/.exec(msg)
+      let where = ''
+      if (lc) {
+        where = `（${lc[1]} 行目 ${lc[2]} 桁付近）`
+      } else if (pos) {
+        const head = readFileSync(f, 'utf8').slice(0, Number(pos[1]))
+        where = `（${head.split('\n').length} 行目 ${head.length - head.lastIndexOf('\n')} 桁付近）`
+      }
+      errors.push(`${file}: JSON の解析に失敗${where || '（位置情報のみ）'}`)
+    } else {
+      errors.push(`${file}: JSON の解析に失敗: ${(e as Error).message}`)
+    }
   }
 }
 errors.push(...validateQuestions(items))

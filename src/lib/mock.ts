@@ -147,6 +147,12 @@ export function gradeMockItem(
   return gradeJournal(item.answer, [...sums.values()])
 }
 
+/** 各問の入力行数。基本は借方・貸方とも 3 行。正解の行数がそれを超える問は、その行数まで増やす。 */
+export function rowsFor(item: MockItem): { debit: number; credit: number } {
+  const count = (side: 'debit' | 'credit') => item.answer.filter((l) => l.side === side).length
+  return { debit: Math.max(3, count('debit')), credit: Math.max(3, count('credit')) }
+}
+
 export function scoreMock(results: boolean[]): { correct: number; points: number; max: number; percent: number } {
   const correct = results.filter(Boolean).length
   const points = correct * POINTS_PER_ITEM

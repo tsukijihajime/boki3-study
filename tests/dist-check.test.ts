@@ -106,3 +106,42 @@ describe('findPrivateContentLeak（mock）', () => {
     expect(findPrivateContentLeak(d, tmp())).toEqual([])
   })
 })
+
+describe('findPrivateContentLeak（mock の title / id / 正解）', () => {
+  function priv() {
+    const p = tmp()
+    mkdirSync(join(p, 'mock'))
+    writeFileSync(
+      join(p, 'mock', 'm.json'),
+      JSON.stringify({
+        id: 'fake-set-id-001',
+        title: '架空の模試タイトルです',
+        items: [
+          {
+            no: 1,
+            text: '短い',
+            answer: [
+              { side: 'debit', account: '現金', amount: 123456 },
+              { side: 'credit', account: '売上', amount: 500 },
+            ],
+          },
+        ],
+      }),
+    )
+    return p
+  }
+  const leak = (body: string) => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), body)
+    return findPrivateContentLeak(d, priv())
+  }
+  it('title を検出する', () => expect(leak('x="架空の模試タイトルです"')).toEqual(['a.js']))
+  it('id を検出する', () => expect(leak('x="fake-set-id-001"')).toEqual(['a.js']))
+  it('科目+5桁以上の金額の連結を検出する', () => {
+    expect(leak('x="現金123456"')).toEqual(['a.js'])
+    expect(leak('x="現金123,456"')).toEqual(['a.js'])
+  })
+  it('科目名だけ・小さい金額は誤検知しない', () => {
+    expect(leak('x="現金 売上500 現金"')).toEqual([])
+  })
+})

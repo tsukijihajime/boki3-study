@@ -3,15 +3,13 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { parseAmount } from '../../../src/lib/grade'
 import { loadMockSets } from '../../../src/lib/loadQuestions'
 import { createMockProgress } from '../../../src/lib/mockProgress'
-import { MOCK_KEYS, POINTS_PER_ITEM, gradeMockItem, scoreMock } from '../../../src/lib/mock'
+import { MOCK_KEYS, POINTS_PER_ITEM, gradeMockItem, rowsFor, scoreMock } from '../../../src/lib/mock'
 import type { MockItem, MockSet } from '../../../src/lib/mock'
 
 type Side = 'debit' | 'credit'
 type Row = { key: string; amount: string }
 type ItemAnswer = { debit: Row[]; credit: Row[] }
 type ItemResult = { correct: boolean; invalid: boolean; no: number }
-
-const ROWS_PER_SIDE = 3
 
 // 本番ビルドでは空配列（手元専用データは dev でのみ読み込まれる）
 const sets: MockSet[] = loadMockSets()
@@ -37,10 +35,14 @@ const results = ref<ItemResult[] | null>(null)
 const score = computed(() => (results.value ? scoreMock(results.value.map((r) => r.correct)) : null))
 
 function blankAnswers(set: MockSet): ItemAnswer[] {
-  return set.items.map(() => ({
-    debit: Array.from({ length: ROWS_PER_SIDE }, () => ({ key: '', amount: '' })),
-    credit: Array.from({ length: ROWS_PER_SIDE }, () => ({ key: '', amount: '' })),
-  }))
+  // 行数は正解の行数に合わせて問ごとに決める（最低 3 行）
+  return set.items.map((item) => {
+    const n = rowsFor(item)
+    return {
+      debit: Array.from({ length: n.debit }, () => ({ key: '', amount: '' })),
+      credit: Array.from({ length: n.credit }, () => ({ key: '', amount: '' })),
+    }
+  })
 }
 
 function start(id: string) {
@@ -91,6 +93,7 @@ function submit() {
 
 const sideLabel = (s: Side) => (s === 'debit' ? '借方' : '貸方')
 const accountOf = (item: MockItem, key: string) => item.choices.find((c) => c.key === key)?.account ?? ''
+const keyOf = (item: MockItem, account: string) => item.choices.find((c) => c.account === account)?.key ?? ''
 const fmt = (n: number) => n.toLocaleString('ja-JP')
 
 function describeInput(i: number, item: MockItem): string[] {
@@ -219,7 +222,7 @@ function best(id: string) {
               <p>正解の仕訳:</p>
               <ul>
                 <li v-for="(l, li) in item.answer" :key="li">
-                  {{ sideLabel(l.side) }} {{ l.account }} {{ fmt(l.amount) }}
+                  {{ sideLabel(l.side) }} {{ keyOf(item, l.account) }} {{ l.account }} {{ fmt(l.amount) }}
                 </li>
               </ul>
             </div>

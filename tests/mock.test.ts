@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateMockSets, gradeMockItem, scoreMock, MOCK_KEYS, type MockSet, type MockItem } from '../src/lib/mock'
+import { validateMockSets, gradeMockItem, scoreMock, rowsFor, MOCK_KEYS, type MockSet, type MockItem } from '../src/lib/mock'
 
 // 完全に架空のテストデータ
 const CHOICES = ['現金', '売掛金', '買掛金', '売上', '仕入', '備品'].map((account, i) => ({ key: MOCK_KEYS[i], account }))
@@ -149,5 +149,27 @@ describe('scoreMock', () => {
   })
   it('全問正解は 100', () => {
     expect(scoreMock(Array(15).fill(true))).toEqual({ correct: 15, points: 45, max: 45, percent: 100 })
+  })
+})
+
+describe('rowsFor', () => {
+  const mk = (sides: ('debit' | 'credit')[]): MockItem => ({
+    ...item(1),
+    answer: sides.map((side, i) => ({ side, account: CHOICES[i].account, amount: 100 })),
+  })
+  it('通常は借方・貸方とも 3 行', () => {
+    expect(rowsFor(item(1))).toEqual({ debit: 3, credit: 3 })
+  })
+  it('貸方 4 科目の問は貸方 4 行になる', () => {
+    expect(rowsFor(mk(['debit', 'credit', 'credit', 'credit', 'credit']))).toEqual({ debit: 3, credit: 4 })
+  })
+  it('借方 5 科目の問は借方 5 行になる', () => {
+    expect(rowsFor(mk(['debit', 'debit', 'debit', 'debit', 'debit', 'credit']))).toEqual({ debit: 5, credit: 3 })
+  })
+  it('正解を満たす入力が行数内に収まる', () => {
+    const it4 = mk(['debit', 'credit', 'credit', 'credit', 'credit'])
+    const n = rowsFor(it4)
+    expect(it4.answer.filter((l) => l.side === 'credit').length).toBeLessThanOrEqual(n.credit)
+    expect(it4.answer.filter((l) => l.side === 'debit').length).toBeLessThanOrEqual(n.debit)
   })
 })
