@@ -123,6 +123,17 @@ Excel などで過去問を整形して CSV にし、変換ツールで問題 JS
 - CSV を削除・改名しても、以前に作った JSON は自動では消えない。CSV に対応しない JSON が残っていると変換時に警告を出す。不要なら `data/questions/private/` から手動で削除すること。
 - 過去問は権利者の著作物なので、公開しない（`data/questions/public/` に置かない、共有しない）。
 
+## 模擬試験（手元専用）
+
+日本商工会議所の公式サンプル問題（第1問・仕訳）を、本番と同じ記号選択（ア〜カ）で通しで解くモードです。`/mock` で利用できます。
+
+- 第1問の公式サンプル専用です。`data/questions/private/mock/*.json`（1 ファイル = 1 回）に置きます。`.gitignore` 済みで、GitHub には上がりません。
+- `npm run dev` のときだけ読み込まれ、公開ビルドの `/mock` には「データがない」旨の案内しか出ません。
+- JSON の要点: `id`, `title`, `source`, `answerSource`（`"TAC"` または `"self-solved"`）, `reviewed`, `items`。`items` の各要素は `no`（1 からの連番）, `text`（問題文）, `choices`（`ア`〜`カ` の 6 個、各 `key` と `account`）, `answer`（正解の仕訳。`side`, `account`, `amount`。`account` は `choices` の科目名）です。
+- 配点は PDF に記載がないため、1 問 3 点・45 点満点は目安です。
+- TAC の模範解答の著作権は TAC にあります。公開しないでください（`data/questions/public/` に置かない、共有しない）。
+- 構造は `npm run validate` で検査され、`npm run build` の `check-dist` が dist への混入を検査します。
+
 ## 初回の GitHub 設定
 
 初めて公開するときは、リポジトリの Settings → Pages → Source を「GitHub Actions」に設定する。以後、デプロイ用ワークフロー（`.github/workflows/deploy.yml`）は `main` への push で起動する。
