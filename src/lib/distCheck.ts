@@ -43,6 +43,22 @@ export function findPrivateContentLeak(distDir: string, privateDir: string): str
       /* validate 側で検出する */
     }
   }
+  // 模擬試験（private/mock/*.json）の問題文も対象にする
+  const mockDir = join(privateDir, 'mock')
+  if (existsSync(mockDir)) {
+    for (const name of readdirSync(mockDir).filter((n) => n.endsWith('.json'))) {
+      try {
+        const data = JSON.parse(readFileSync(join(mockDir, name), 'utf8'))
+        if (data && Array.isArray(data.items)) {
+          for (const it of data.items) {
+            if (it && typeof it.text === 'string' && it.text.length >= 8) needles.push(it.text)
+          }
+        }
+      } catch {
+        /* validate 側で検出する */
+      }
+    }
+  }
   if (needles.length === 0) return []
   const hits: string[] = []
   for (const f of walk(distDir)) {

@@ -69,3 +69,40 @@ describe('findPrivateContentLeak', () => {
     expect(findPrivateContentLeak(d, join(tmpdir(), 'no-such-dir-zz'))).toEqual([])
   })
 })
+
+describe('findPrivateContentLeak（mock）', () => {
+  const TEXT = 'ZZ架空の模試問題文です'
+  function privDir() {
+    const p = tmp()
+    mkdirSync(join(p, 'mock'))
+    writeFileSync(join(p, 'mock', 'm.json'), JSON.stringify({ id: 'm1', items: [{ no: 1, text: TEXT }, { no: 2, text: '短い' }] }))
+    return p
+  }
+  it('mock の問題文が dist にあれば報告する', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), `x="${TEXT}"`)
+    expect(findPrivateContentLeak(d, privDir())).toEqual(['a.js'])
+  })
+  it('含まれなければ空', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), 'x="clean"')
+    expect(findPrivateContentLeak(d, privDir())).toEqual([])
+  })
+  it('8文字未満の text は needle にしない', () => {
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), 'x="短い"')
+    expect(findPrivateContentLeak(d, privDir())).toEqual([])
+  })
+  it('壊れた mock JSON は無視する', () => {
+    const p = tmp()
+    mkdirSync(join(p, 'mock'))
+    writeFileSync(join(p, 'mock', 'bad.json'), '{oops')
+    const d = tmp()
+    writeFileSync(join(d, 'a.js'), 'x=1')
+    expect(findPrivateContentLeak(d, p)).toEqual([])
+  })
+  it('mock フォルダが無くても動く', () => {
+    const d = tmp()
+    expect(findPrivateContentLeak(d, tmp())).toEqual([])
+  })
+})
