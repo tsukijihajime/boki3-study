@@ -4,7 +4,7 @@ import DrillPlayer from './DrillPlayer.vue'
 import Roadmap from './Roadmap.vue'
 import ProgressBoard from './ProgressBoard.vue'
 import MockExam from './MockExam.vue'
-import Glossary from './Glossary.vue'
+import { defineAsyncComponent } from 'vue'
 
 export default {
   extends: DefaultTheme,
@@ -13,6 +13,7 @@ export default {
     app.component('Roadmap', Roadmap)
     app.component('ProgressBoard', ProgressBoard)
     app.component('MockExam', MockExam)
-    app.component('Glossary', Glossary)
+    // 用語データが大きいため、/glossary を開くまで読み込まない
+    app.component('Glossary', defineAsyncComponent(() => import('./Glossary.vue')))
   },
 } satisfies Theme

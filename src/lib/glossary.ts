@@ -42,7 +42,9 @@ const ACCOUNT_CATEGORIES: Category[] = ['asset', 'liability', 'equity', 'revenue
 const SPECIAL_ACCOUNTS: readonly string[] = ['現金過不足', '損益']
 
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
+// ひらがな（ゔ・ゕ・ゖ・ゐ・ゑ を含む）・長音・中点。ひらがなを 1 字以上含むこと（rowOf が分類できる文字集合と一致させる）
 const READING_RE = /^[ぁ-ゖー・]+$/
+const HIRAGANA_RE = /[ぁ-ゖ]/
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -81,7 +83,7 @@ export function validateGlossary(
       err(`id「${t.id}」が重複`)
     } else seenIds.add(t.id)
 
-    if (typeof t.term !== 'string' || t.term === '') {
+    if (typeof t.term !== 'string' || t.term.trim() === '') {
       err('term が空')
     } else if (seenTerms.has(t.term)) {
       err('term が重複')
@@ -89,20 +91,20 @@ export function validateGlossary(
 
     if (typeof t.reading !== 'string' || t.reading === '') {
       err('reading が空')
-    } else if (!READING_RE.test(t.reading)) {
-      err('reading はひらがな・長音「ー」・中点「・」のみにすること')
+    } else if (!READING_RE.test(t.reading) || !HIRAGANA_RE.test(t.reading)) {
+      err('reading はひらがな・長音「ー」・中点「・」のみで、ひらがなを 1 字以上含めること')
     }
 
     if (typeof t.category !== 'string' || !(CATEGORY_ORDER as string[]).includes(t.category)) {
       err('category が許容値でない')
     }
 
-    if (typeof t.definition !== 'string' || t.definition.length < 1 || t.definition.length > 400) {
+    if (typeof t.definition !== 'string' || t.definition.trim() === '' || t.definition.length > 400) {
       err('definition は 1〜400 字にすること')
     }
 
     if (t.example !== undefined) {
-      if (typeof t.example !== 'string' || t.example.length < 1 || t.example.length > 200) {
+      if (typeof t.example !== 'string' || t.example.trim() === '' || t.example.length > 200) {
         err('example は 1〜200 字の文字列にすること')
       }
     }
@@ -115,7 +117,10 @@ export function validateGlossary(
       if (!Array.isArray(t.related)) {
         err('related は配列にすること')
       } else {
+        const seenRel = new Set<unknown>()
         for (const r of t.related) {
+          if (seenRel.has(r)) err(`related「${String(r)}」が重複`)
+          seenRel.add(r)
           if (typeof r !== 'string' || !names.has(r)) {
             err(`related「${String(r)}」が用語集に存在しない`)
           } else if (r === t.term) {
@@ -131,7 +136,9 @@ export function validateGlossary(
       }
     }
 
-    if (t.note !== undefined && typeof t.note !== 'string') err('note は文字列にすること')
+    if (t.note !== undefined && (typeof t.note !== 'string' || t.note.trim() === '')) {
+      err('note は空でない文字列にすること')
+    }
     if (typeof t.reviewed !== 'boolean') err('reviewed は真偽値にすること')
 
     // 勘定科目に当たる用語は分類と増える側が必須（5要素に当たらない特殊な科目は除く）
@@ -159,11 +166,11 @@ const ROWS: [string, string][] = [
   ['ま', 'まみむめも'],
   ['や', 'やゆよ'],
   ['ら', 'らりるれろ'],
-  ['わ', 'わをん'],
+  ['わ', 'わゐゑをん'],
 ]
 const SMALL: Record<string, string> = {
   ぁ: 'あ', ぃ: 'い', ぅ: 'う', ぇ: 'え', ぉ: 'お',
-  っ: 'つ', ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ゎ: 'わ',
+  っ: 'つ', ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ゎ: 'わ', ゕ: 'か', ゖ: 'け',
 }
 
 function rowOf(reading: string): string | null {

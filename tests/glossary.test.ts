@@ -47,6 +47,31 @@ describe('validateGlossary', () => {
     t[1].reading = ''
     expect(run(t).join()).toContain('reading が空')
   })
+  it('reading が ー・ だけ、または ゐ ゑ ゔ を含む場合', () => {
+    const t = base()
+    t[1].reading = 'ー・'
+    expect(run(t).join()).toContain('reading')
+    t[1].reading = 'ゐゑゔ'
+    expect(run(t)).toEqual([])
+  })
+  it('空白のみの term/definition/example/note を弾く', () => {
+    const t = base()
+    t[1].term = '  '
+    expect(run(t).join()).toContain('term が空')
+    t[1].term = '架空語'
+    t[1].definition = ' \u3000 '
+    t[1].example = ' '
+    t[1].note = '  '
+    const e = run(t).join()
+    expect(e).toContain('definition')
+    expect(e).toContain('example')
+    expect(e).toContain('note')
+  })
+  it('related の重複', () => {
+    const t = base()
+    t[1].related = ['架空預金', '架空預金']
+    expect(run(t).join()).toContain('重複')
+  })
   it('category が許容値でない', () => {
     const t = base()
     ;(t[1] as any).category = 'xxx'
@@ -144,6 +169,13 @@ describe('groupByGojuon', () => {
     expect(by('や')).toEqual(['D'])
     expect(by('あ')).toEqual(['E'])
     expect(by('わ')).toEqual(['F'])
+  })
+  it('検証を通る読みは必ずどこかの行に分類される', () => {
+    const chars = Array.from({ length: 0x3096 - 0x3041 + 1 }, (_, i) => String.fromCharCode(0x3041 + i))
+    const terms = chars.map((c, i) => mk({ id: `c${i}`, term: `T${i}`, reading: c }))
+    const total = groupByGojuon(terms).reduce((n, g) => n + g.terms.length, 0)
+    expect(total).toBe(terms.length)
+    expect(groupByGojuon([mk({ id: 'w', term: 'W', reading: 'ゐ' })])[0].label).toBe('わ')
   })
   it('空なら空配列', () => {
     expect(groupByGojuon([])).toEqual([])

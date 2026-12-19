@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { loadGlossary } from '../../../src/lib/loadGlossary'
 import {
@@ -44,6 +44,8 @@ function sideLabel(s: 'debit' | 'credit') {
 
 let timer: ReturnType<typeof setTimeout> | undefined
 async function focusTerm(id: string) {
+  const found = terms.some((t) => t.id === id)
+  if (!found) return
   // 絞り込みで隠れている場合は解除してから移動する
   if (!filtered.value.some((t) => t.id === id)) {
     query.value = ''
@@ -65,19 +67,63 @@ function goRelated(name: string) {
   void focusTerm(t.id)
 }
 
+// 五十音ジャンプはスクロールのみ行い、履歴やルータには触れない
 function jump(label: string) {
   document.getElementById(`gojuon-${label}`)?.scrollIntoView()
 }
 
-// SSR 中は window に触れない。マウント後にハッシュを読む。
+function currentHashId(): string {
+  try {
+    return decodeURIComponent(window.location.hash.slice(1))
+  } catch {
+    return ''
+  }
+}
+
+// 戻る・進む・アドレスバー編集によるハッシュ変更にも追従する
+function onHashChange() {
+  const id = currentHashId()
+  if (id) void focusTerm(id)
+}
+
+// 固定ヘッダの高さを実測して --gl-top に反映する。
+// VPLocalNav は見出しの有無で表示が変わるため、CSS の幅判定だけでは合わせきれない。
+const root = ref<HTMLElement | null>(null)
+let observer: ResizeObserver | undefined
+function measureTop() {
+  if (!root.value) return
+  let top = 0
+  const nav = document.querySelector<HTMLElement>('.VPNav')
+  if (nav && getComputedStyle(nav).position === 'fixed') top += nav.offsetHeight
+  const local = document.querySelector<HTMLElement>('.VPLocalNav')
+  if (local && getComputedStyle(local).display !== 'none') top += local.offsetHeight
+  root.value.style.setProperty('--gl-top', `${top}px`)
+}
+
+// SSR 中は window に触れない。マウント後にハッシュを読み、リスナーを付ける。
 onMounted(() => {
-  const id = decodeURIComponent(window.location.hash.slice(1))
-  if (id && terms.some((t) => t.id === id)) void focusTerm(id)
+  measureTop()
+  if (typeof ResizeObserver !== 'undefined') {
+    observer = new ResizeObserver(measureTop)
+    for (const sel of ['.VPNav', '.VPLocalNav']) {
+      const el = document.querySelector(sel)
+      if (el) observer.observe(el)
+    }
+  }
+  window.addEventListener('resize', measureTop)
+  onHashChange()
+  window.addEventListener('hashchange', onHashChange)
+})
+onUnmounted(() => {
+  window.removeEventListener('hashchange', onHashChange)
+  window.removeEventListener('resize', measureTop)
+  observer?.disconnect()
+  clearTimeout(timer)
 })
 </script>
 
 <template>
-  <div class="glossary">
+  <div ref="root" class="glossary">
     <p v-if="terms.length === 0" class="empty">用語がまだありません。</p>
     <template v-else>
       <div class="search">
@@ -119,12 +165,13 @@ onMounted(() => {
       <p v-if="filtered.length === 0" class="empty">該当する用語がありません。</p>
       <template v-else>
         <nav class="gojuon" aria-label="五十音ジャンプ">
-          <a
+          <button
             v-for="g in groups"
             :key="g.label"
-            :href="`#gojuon-${g.label}`"
-            @click.prevent="jump(g.label)"
-          >{{ g.label }}</a>
+            type="button"
+            :aria-label="`${g.label}行へ移動`"
+            @click="jump(g.label)"
+          >{{ g.label }}</button>
         </nav>
 
         <section v-for="g in groups" :id="`gojuon-${g.label}`" :key="g.label" class="group">
@@ -193,17 +240,36 @@ onMounted(() => {
   color: var(--vp-c-white);
 }
 .total { font-size: 14px; color: var(--vp-c-text-2); margin: 8px 0; }
-.gojuon { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; position: sticky; top: var(--vp-nav-height, 64px); background: var(--vp-c-bg); padding: 6px 0; z-index: 1; }
-.gojuon a {
-  display: inline-block;
+/* 固定領域の高さ。実測値は JS が --gl-top に上書きする（以下は SSR・JS 前の既定値）。
+   <960px: ナビは流れ、ローカルナビ(48px)だけが top:0 に固定
+   960〜1279px: ナビ(64px)＋ローカルナビ(48px。見出しが無いと非表示)
+   1280px〜: ナビ(64px)のみ */
+.glossary { --gl-top: 48px; --gl-gojuon-h: 52px; }
+@media (min-width: 960px) { .glossary { --gl-top: calc(var(--vp-nav-height) + 48px); } }
+@media (min-width: 1280px) { .glossary { --gl-top: var(--vp-nav-height); } }
+.gojuon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  position: sticky;
+  top: var(--gl-top);
+  background: var(--vp-c-bg);
+  padding: 6px 0;
+  z-index: 1;
+}
+.gojuon button {
   min-width: 32px;
   text-align: center;
   padding: 4px 8px;
+  font: inherit;
+  color: var(--vp-c-brand-1);
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
-  text-decoration: none;
+  background: var(--vp-c-bg);
+  cursor: pointer;
 }
-.group { scroll-margin-top: 120px; }
+.group, .card { scroll-margin-top: calc(var(--gl-top) + var(--gl-gojuon-h) + 8px); }
 .group h2 { margin-top: 24px; }
 .card {
   padding: 12px 14px;
@@ -211,7 +277,6 @@ onMounted(() => {
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
-  scroll-margin-top: 120px;
   overflow-wrap: anywhere;
 }
 .card.hl { outline: 2px solid var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
