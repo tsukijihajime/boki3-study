@@ -93,6 +93,18 @@ describe('validateGlossary', () => {
     expect(e).toContain('note')
     expect(e).toContain('reviewed')
   })
+  it('現金過不足・損益は side なし・要素外の分類でもよい（特殊科目）', () => {
+    const special = (term: string, reading: string, id: string) => ({
+      id,
+      term,
+      reading,
+      category: 'transaction',
+      definition: '特殊な勘定科目の説明です。',
+      reviewed: false,
+    })
+    const terms = [special('現金過不足', 'げんきんかぶそくきん', 'genkin-kabusoku'), special('損益', 'そんえき', 'sonneki')]
+    expect(validateGlossary({ terms }, chapters, ['現金過不足', '損益'])).toEqual([])
+  })
   it('勘定科目の未収録', () => {
     expect(validateGlossary({ terms: [base()[1]] }, chapters, accounts)).toContain('勘定科目が用語集に未収録: 架空預金')
   })

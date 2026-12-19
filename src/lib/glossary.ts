@@ -38,6 +38,9 @@ export const CATEGORY_ORDER: Category[] = [
 
 const ACCOUNT_CATEGORIES: Category[] = ['asset', 'liability', 'equity', 'revenue', 'expense']
 
+// 資産・負債・純資産・収益・費用のどれにも当たらない特殊な勘定科目。category と side の必須検査から除く。
+const SPECIAL_ACCOUNTS: readonly string[] = ['現金過不足', '損益']
+
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const READING_RE = /^[ぁ-ゖー・]+$/
 
@@ -131,8 +134,8 @@ export function validateGlossary(
     if (t.note !== undefined && typeof t.note !== 'string') err('note は文字列にすること')
     if (typeof t.reviewed !== 'boolean') err('reviewed は真偽値にすること')
 
-    // 勘定科目に当たる用語は分類と増える側が必須
-    if (typeof t.term === 'string' && accounts.includes(t.term)) {
+    // 勘定科目に当たる用語は分類と増える側が必須（5要素に当たらない特殊な科目は除く）
+    if (typeof t.term === 'string' && accounts.includes(t.term) && !SPECIAL_ACCOUNTS.includes(t.term)) {
       if (!ACCOUNT_CATEGORIES.includes(t.category as Category)) {
         err('勘定科目の category は資産・負債・純資産・収益・費用のいずれかにすること')
       }

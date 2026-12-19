@@ -1,0 +1,2774 @@
+{
+  "terms": [
+    {
+      "id": "cash",
+      "term": "現金",
+      "reading": "げんきん",
+      "category": "asset",
+      "definition": "紙幣・硬貨のほか、他人が振り出した小切手や普通為替証書など、すぐにお金に換えられるもの（通貨代用証券）も含む資産です。自分で小切手を振り出して支払ったときは、現金ではなく当座預金を減らします。",
+      "side": "debit",
+      "example": "借方 現金 27,000 ／ 貸方 売掛金 27,000",
+      "related": [
+        "当座預金",
+        "小切手",
+        "小口現金",
+        "現金過不足"
+      ],
+      "chapter": "step2-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "checking-account",
+      "term": "当座預金",
+      "reading": "とうざよきん",
+      "category": "asset",
+      "definition": "小切手を振り出して支払いができる銀行口座の残高を表す資産で、利息はつきません。小切手を振り出した時点で減少として記録します。他人振出の小切手を受け取っただけなら当座預金ではなく現金で記録します。",
+      "side": "debit",
+      "example": "借方 当座預金 50,000 ／ 貸方 現金 50,000",
+      "related": [
+        "小切手",
+        "振り出し",
+        "当座借越",
+        "当座預金出納帳",
+        "普通預金"
+      ],
+      "chapter": "step2-ch1",
+      "note": "2027年4月以降は、紙の小切手の廃止にともない、小切手を使った出題は減ると見込まれています（出題区分表に明記はなく、確定ではありません）。",
+      "reviewed": false
+    },
+    {
+      "id": "ordinary-deposit",
+      "term": "普通預金",
+      "reading": "ふつうよきん",
+      "category": "asset",
+      "definition": "いつでも預け入れ・引き出しができる銀行口座の残高を表す資産です。振込による入金や口座からの支払いでよく使います。口座の種類ごとに科目を分けるので、当座預金・定期預金とは区別します。",
+      "side": "debit",
+      "example": "借方 普通預金 66,000 ／ 貸方 売掛金 66,000",
+      "related": [
+        "当座預金",
+        "定期預金"
+      ],
+      "chapter": "step2-ch1",
+      "note": "2027年4月1日から適用される出題区分表では、現金預金の項目に普通預金が明記されます。",
+      "reviewed": false
+    },
+    {
+      "id": "time-deposit",
+      "term": "定期預金",
+      "reading": "ていきよきん",
+      "category": "asset",
+      "definition": "一定期間引き出せない代わりに、普通預金より利息が多めにつく口座の残高を表す資産です。普通預金から預け替えたときは、普通預金を減らして定期預金を増やします。",
+      "side": "debit",
+      "example": "借方 定期預金 200,000 ／ 貸方 普通預金 200,000",
+      "related": [
+        "普通預金",
+        "受取利息"
+      ],
+      "chapter": "step2-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "petty-cash",
+      "term": "小口現金",
+      "reading": "こぐちげんきん",
+      "category": "asset",
+      "definition": "交通費や切手代などの細かい支払いのために、小口現金係へ前もって渡しておくお金を表す資産です。3級では、一定額を渡して使った分だけ補給する定額資金前渡法を学びます。費用は、係から支払いの報告を受けたときに計上します。",
+      "side": "debit",
+      "example": "借方 小口現金 30,000 ／ 貸方 当座預金 30,000",
+      "related": [
+        "定額資金前渡法",
+        "現金",
+        "旅費交通費"
+      ],
+      "chapter": "step2-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "notes-receivable",
+      "term": "受取手形",
+      "reading": "うけとりてがた",
+      "category": "asset",
+      "definition": "商品の売上代金や売掛金の回収として受け取った約束手形について、期日に代金を受け取る権利を表す資産です。お金を貸して受け取った手形は、受取手形ではなく手形貸付金で記録します。",
+      "side": "debit",
+      "example": "借方 受取手形 60,000 ／ 貸方 売掛金 60,000",
+      "related": [
+        "支払手形",
+        "約束手形",
+        "売掛金",
+        "手形貸付金"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月1日以降の試験では、出題区分表から手形に関する規定がすべて削除されるため範囲外です。2026年度（2027年3月まで）の試験では出題範囲です。",
+      "reviewed": false
+    },
+    {
+      "id": "accounts-receivable",
+      "term": "売掛金",
+      "reading": "うりかけきん",
+      "category": "asset",
+      "definition": "商品を掛け（後払い）で売ったときの、代金を後で受け取る権利を表す資産です。商品以外のもの（不要になった備品など）を売った代金を後で受け取るときは、未収入金を使います。",
+      "side": "debit",
+      "example": "借方 売掛金 66,000 ／ 貸方 売上 66,000",
+      "related": [
+        "買掛金",
+        "未収入金",
+        "掛け",
+        "クレジット売掛金",
+        "売掛金元帳"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "electronically-recorded-receivables",
+      "term": "電子記録債権",
+      "reading": "でんしきろくさいけん",
+      "category": "asset",
+      "definition": "電子的な記録によって発生・管理される債権で、紙の手形に代わるしくみとして使われる資産です。売掛金について債権の発生記録を行うと、売掛金を減らして電子記録債権を増やします。考え方は受取手形と同じです。",
+      "side": "debit",
+      "example": "借方 電子記録債権 40,000 ／ 貸方 売掛金 40,000",
+      "related": [
+        "電子記録債務",
+        "受取手形",
+        "売掛金"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月以降も出題区分表に残り、出題内容に変更はないと説明されています。",
+      "reviewed": false
+    },
+    {
+      "id": "credit-accounts-receivable",
+      "term": "クレジット売掛金",
+      "reading": "くれじっとうりかけきん",
+      "category": "asset",
+      "definition": "クレジットカード払いで商品を売ったときの、信販会社（カード会社）から代金を受け取る権利を表す資産です。通常の売掛金とは区別します。信販会社への手数料を支払手数料とし、残りの金額をクレジット売掛金とします。",
+      "side": "debit",
+      "example": "借方 クレジット売掛金 19,600・支払手数料 400 ／ 貸方 売上 20,000",
+      "related": [
+        "売掛金",
+        "支払手数料",
+        "売上"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "notes-loans-receivable",
+      "term": "手形貸付金",
+      "reading": "てがたかしつけきん",
+      "category": "asset",
+      "definition": "借用証書の代わりに約束手形を受け取ってお金を貸したときの、返してもらう権利を表す資産です。商品売買で受け取る受取手形とは区別します。",
+      "side": "debit",
+      "example": "借方 手形貸付金 100,000 ／ 貸方 現金 100,000",
+      "related": [
+        "貸付金",
+        "手形借入金",
+        "受取手形"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月1日以降の試験では、出題区分表から手形に関する規定がすべて削除されるため範囲外です。2026年度（2027年3月まで）の試験では出題範囲です。",
+      "reviewed": false
+    },
+    {
+      "id": "loans-receivable",
+      "term": "貸付金",
+      "reading": "かしつけきん",
+      "category": "asset",
+      "definition": "取引先などにお金を貸したときの、返してもらう権利を表す資産です。元本が返ってきても収益にはならず、受け取る利息だけが受取利息（収益）になります。",
+      "side": "debit",
+      "example": "借方 貸付金 200,000 ／ 貸方 現金 200,000",
+      "related": [
+        "借入金",
+        "受取利息",
+        "手形貸付金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "other-receivables",
+      "term": "未収入金",
+      "reading": "みしゅうにゅうきん",
+      "category": "asset",
+      "definition": "商品以外のもの（備品・土地など）を売って、代金を後で受け取る権利を表す資産です。商品の売上代金を後で受け取るときは売掛金を使います。決算で計上する未収収益（当期分の利息など）とも区別します。",
+      "side": "debit",
+      "example": "借方 未収入金 80,000 ／ 貸方 土地 80,000",
+      "related": [
+        "売掛金",
+        "未払金",
+        "未収収益"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "advance-payments",
+      "term": "前払金",
+      "reading": "まえばらいきん",
+      "category": "asset",
+      "definition": "商品を受け取る前に、代金の一部を手付金・内金として支払ったときに使う資産で、後で商品を受け取る権利を表します。商品を受け取ったときに前払金を減らし、仕入を計上します。決算で使う前払費用とは別の科目です。",
+      "side": "debit",
+      "example": "借方 前払金 10,000 ／ 貸方 現金 10,000",
+      "related": [
+        "前受金",
+        "手付金",
+        "前払費用",
+        "仮払金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "advances-paid",
+      "term": "立替金",
+      "reading": "たてかえきん",
+      "category": "asset",
+      "definition": "従業員や取引先が負担すべきお金を、会社が一時的に代わりに支払ったときの、後で返してもらう権利を表す資産です。従業員に対するものを従業員立替金として区別することもあり、その場合は問題文の指示に従います。",
+      "side": "debit",
+      "example": "借方 立替金 5,000 ／ 貸方 現金 5,000",
+      "related": [
+        "仮払金",
+        "預り金"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "suspense-payments",
+      "term": "仮払金",
+      "reading": "かりばらいきん",
+      "category": "asset",
+      "definition": "お金を支払ったものの、内容や金額がまだ確定していないときに一時的に使う資産です。出張前の旅費の概算払いが典型です。内容や金額が確定したら、正しい科目へ振り替えます。",
+      "side": "debit",
+      "example": "借方 仮払金 30,000 ／ 貸方 現金 30,000",
+      "related": [
+        "仮受金",
+        "立替金",
+        "前払金",
+        "旅費交通費"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "prepaid-corporate-taxes",
+      "term": "仮払法人税等",
+      "reading": "かりばらいほうじんぜいとう",
+      "category": "asset",
+      "definition": "法人税・住民税・事業税の一部を、期の途中で中間申告により先に納めたときに使う資産です。決算で当期の税額が確定したら取り崩します。",
+      "side": "debit",
+      "example": "借方 仮払法人税等 60,000 ／ 貸方 普通預金 60,000",
+      "related": [
+        "法人税、住民税及び事業税",
+        "未払法人税等",
+        "中間申告",
+        "法人税等"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "merchandise",
+      "term": "商品",
+      "reading": "しょうひん",
+      "category": "asset",
+      "definition": "販売するために持っている品物を表す資産です。3級で学ぶ三分法では、日々の仕訳で商品勘定は使わず、仕入・売上・繰越商品で記録します。貸借対照表では、期末に残った商品（繰越商品の残高）を「商品」として表示します。",
+      "side": "debit",
+      "example": "借方 商品 60,000 ／ 貸方 買掛金 60,000",
+      "related": [
+        "繰越商品",
+        "三分法",
+        "売上原価対立法",
+        "仕入"
+      ],
+      "chapter": "step4-ch4",
+      "note": "例は、2027年4月1日以降の試験から3級に加わる売上原価対立法（販売のつど売上原価勘定に振り替える方法）での仕入の仕訳です。三分法なら「借方 仕入 ／ 貸方 買掛金」となります。",
+      "reviewed": false
+    },
+    {
+      "id": "merchandise-inventory",
+      "term": "繰越商品",
+      "reading": "くりこししょうひん",
+      "category": "asset",
+      "definition": "三分法で、期末に売れ残って次期に繰り越す商品の原価を表す資産です。期中の仕訳では使わず、決算整理で売上原価を算定するときに登場します。決算整理前の残高は、前期から繰り越された期首の商品の額です。",
+      "side": "debit",
+      "example": "借方 繰越商品 55,000 ／ 貸方 仕入 55,000",
+      "related": [
+        "仕入",
+        "売上原価",
+        "三分法",
+        "商品",
+        "棚卸"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "buildings",
+      "term": "建物",
+      "reading": "たてもの",
+      "category": "asset",
+      "definition": "店舗・事務所・倉庫など、会社が使うために持っている建物を表す資産（固定資産）です。仲介手数料や登記料などの付随費用も取得原価に含めます。決算で減価償却を行います。",
+      "side": "debit",
+      "example": "借方 建物 3,000,000 ／ 貸方 普通預金 3,000,000",
+      "related": [
+        "固定資産",
+        "減価償却",
+        "取得原価",
+        "土地"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "equipment",
+      "term": "備品",
+      "reading": "びひん",
+      "category": "asset",
+      "definition": "パソコン・机・陳列棚・コピー機など、会社で長く使うための物品を表す資産（固定資産）です。同じパソコンでも、販売用に仕入れたなら仕入で記録します。後払いで買ったときの義務は、買掛金ではなく未払金です。",
+      "side": "debit",
+      "example": "借方 備品 125,000 ／ 貸方 未払金 125,000",
+      "related": [
+        "固定資産",
+        "減価償却",
+        "未払金",
+        "消耗品費"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "vehicles",
+      "term": "車両運搬具",
+      "reading": "しゃりょううんぱんぐ",
+      "category": "asset",
+      "definition": "配達用のトラックや営業用の乗用車など、会社が使う車両を表す資産（固定資産）です。登録にかかる手数料などの付随費用も取得原価に含めます。決算で減価償却を行います。",
+      "side": "debit",
+      "example": "借方 車両運搬具 1,500,000 ／ 貸方 未払金 1,500,000",
+      "related": [
+        "固定資産",
+        "減価償却",
+        "取得原価"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "land",
+      "term": "土地",
+      "reading": "とち",
+      "category": "asset",
+      "definition": "店舗や駐車場の敷地など、会社が使うために持っている土地を表す資産（固定資産）です。使っても価値が減るものではないので、減価償却は行いません。",
+      "side": "debit",
+      "example": "借方 土地 5,000,000 ／ 貸方 普通預金 5,000,000",
+      "related": [
+        "固定資産",
+        "建物",
+        "減価償却"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "prepaid-expenses",
+      "term": "前払費用",
+      "reading": "まえばらいひよう",
+      "category": "asset",
+      "definition": "保険料や家賃などを次期の分まで先に支払っているとき、その次期の分を決算で当期の費用から除くために使う資産です（費用の繰延べ）。試験では「前払保険料」のように内容を表す科目名が使われることもあります。翌期首に再振替仕訳で元の費用に戻します。",
+      "side": "debit",
+      "example": "借方 前払費用 12,000 ／ 貸方 保険料 12,000",
+      "related": [
+        "経過勘定",
+        "繰延べ",
+        "未払費用",
+        "前払金",
+        "再振替仕訳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "accrued-revenues",
+      "term": "未収収益",
+      "reading": "みしゅうしゅうえき",
+      "category": "asset",
+      "definition": "利息や家賃などで、当期の分の収益がすでに発生しているのに、まだ受け取っていないときに決算で使う資産です（収益の見越し）。試験では「未収利息」のような科目名が使われることもあります。商品以外の売却代金の未回収分（未収入金）とは区別します。",
+      "side": "debit",
+      "example": "借方 未収収益 5,000 ／ 貸方 受取利息 5,000",
+      "related": [
+        "経過勘定",
+        "見越し",
+        "前受収益",
+        "未収入金",
+        "再振替仕訳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "supplies",
+      "term": "貯蔵品",
+      "reading": "ちょぞうひん",
+      "category": "asset",
+      "definition": "買ったときに費用で処理した郵便切手や収入印紙のうち、決算日にまだ使っておらず次期に使える分を表す資産です。通信費・租税公課から振り替え、翌期首に再振替仕訳で元の費用に戻します。",
+      "side": "debit",
+      "example": "借方 貯蔵品 2,000 ／ 貸方 租税公課 2,000",
+      "related": [
+        "通信費",
+        "租税公課",
+        "再振替仕訳",
+        "消耗品費"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "provisional-consumption-tax-paid",
+      "term": "仮払消費税",
+      "reading": "かりばらいしょうひぜい",
+      "category": "asset",
+      "definition": "税抜方式で、商品の仕入などのときに支払った消費税を記録する資産です。決算で仮受消費税と相殺し、差額を未払消費税とします。",
+      "side": "debit",
+      "example": "借方 仕入 50,000・仮払消費税 5,000 ／ 貸方 現金 55,000",
+      "related": [
+        "仮受消費税",
+        "未払消費税",
+        "税抜方式",
+        "消費税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "gift-certificates-received",
+      "term": "受取商品券",
+      "reading": "うけとりしょうひんけん",
+      "category": "asset",
+      "definition": "商品を売って、他社（百貨店や商店街など）が発行した商品券を受け取ったときに使う資産で、発行者に精算を求めて代金を受け取る権利を表します。精算して代金を受け取ったときに減らします。",
+      "side": "debit",
+      "example": "借方 受取商品券 20,000・現金 10,000 ／ 貸方 売上 30,000",
+      "related": [
+        "売上",
+        "売掛金"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "guarantee-deposits",
+      "term": "差入保証金",
+      "reading": "さしいれほしょうきん",
+      "category": "asset",
+      "definition": "事務所や店舗を借りるときに差し入れる敷金など、原則として後で返してもらえるお金を表す資産です。返ってくるお金なので費用にはしません。一緒に支払う家賃は支払家賃、不動産会社への仲介手数料は支払手数料です。",
+      "side": "debit",
+      "example": "借方 差入保証金 100,000 ／ 貸方 普通預金 100,000",
+      "related": [
+        "敷金",
+        "支払家賃",
+        "支払手数料"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "allowance-for-doubtful-accounts",
+      "term": "貸倒引当金",
+      "reading": "かしだおれひきあてきん",
+      "category": "asset",
+      "definition": "期末の売掛金などのうち、将来貸倒れると見込まれる額を見積もって設定する勘定です。売掛金などから差し引く性質を持ち、増えたときは貸方に記入します。前期以前に発生した売掛金が貸倒れたときは、まずこれを取り崩します。",
+      "side": "credit",
+      "example": "借方 貸倒引当金繰入 6,000 ／ 貸方 貸倒引当金 6,000",
+      "related": [
+        "貸倒引当金繰入",
+        "貸倒引当金戻入",
+        "差額補充法",
+        "貸倒れ",
+        "評価勘定"
+      ],
+      "chapter": "step3-ch2",
+      "note": "資産のマイナスを表す評価勘定です。分類は資産としていますが、増えたときは貸方に記入し、貸借対照表では対応する資産から差し引いて表示します。",
+      "reviewed": false
+    },
+    {
+      "id": "accumulated-depreciation",
+      "term": "減価償却累計額",
+      "reading": "げんかしょうきゃくるいけいがく",
+      "category": "asset",
+      "definition": "間接法で、固定資産の減価償却費をこれまで積み上げた合計額を表す勘定です。固定資産の勘定は取得原価のまま残り、取得原価からこの額を差し引いた額が帳簿価額になります。試験では「備品減価償却累計額」のように資産ごとに分けることがありますが、このサイトでは1つの勘定にまとめて扱います。",
+      "side": "credit",
+      "example": "借方 減価償却費 50,000 ／ 貸方 減価償却累計額 50,000",
+      "related": [
+        "減価償却費",
+        "間接法",
+        "帳簿価額",
+        "評価勘定"
+      ],
+      "chapter": "step2-ch4",
+      "note": "資産のマイナスを表す評価勘定です。分類は資産としていますが、増えたときは貸方に記入し、貸借対照表では対応する資産から差し引いて表示します。",
+      "reviewed": false
+    },
+    {
+      "id": "notes-payable",
+      "term": "支払手形",
+      "reading": "しはらいてがた",
+      "category": "liability",
+      "definition": "商品の仕入代金や買掛金の支払いのために約束手形を振り出したときの、期日に代金を支払う義務を表す負債です。お金を借りるために振り出した手形は、支払手形ではなく手形借入金で記録します。",
+      "side": "credit",
+      "example": "借方 仕入 90,000 ／ 貸方 支払手形 90,000",
+      "related": [
+        "受取手形",
+        "約束手形",
+        "買掛金",
+        "手形借入金"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月1日以降の試験では、出題区分表から手形に関する規定がすべて削除されるため範囲外です。2026年度（2027年3月まで）の試験では出題範囲です。",
+      "reviewed": false
+    },
+    {
+      "id": "accounts-payable",
+      "term": "買掛金",
+      "reading": "かいかけきん",
+      "category": "liability",
+      "definition": "商品を掛け（後払い）で仕入れたときの、代金を後で支払う義務を表す負債です。商品以外のもの（備品・消耗品など）を後払いで買ったときは、未払金を使います。",
+      "side": "credit",
+      "example": "借方 仕入 70,000 ／ 貸方 買掛金 70,000",
+      "related": [
+        "売掛金",
+        "未払金",
+        "掛け",
+        "買掛金元帳"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "electronically-recorded-payables",
+      "term": "電子記録債務",
+      "reading": "でんしきろくさいむ",
+      "category": "liability",
+      "definition": "電子的な記録によって発生・管理される債務で、紙の手形に代わるしくみとして使われる負債です。買掛金について債務の発生記録を行うと、買掛金を減らして電子記録債務を増やします。考え方は支払手形と同じです。",
+      "side": "credit",
+      "example": "借方 買掛金 40,000 ／ 貸方 電子記録債務 40,000",
+      "related": [
+        "電子記録債権",
+        "支払手形",
+        "買掛金"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月以降も出題区分表に残り、出題内容に変更はないと説明されています。",
+      "reviewed": false
+    },
+    {
+      "id": "loans-payable",
+      "term": "借入金",
+      "reading": "かりいれきん",
+      "category": "liability",
+      "definition": "銀行などからお金を借りたときの、返す義務を表す負債です。借りたお金は返す必要があるので、現金が増えても収益ではありません。支払う利息は支払利息（費用）で記録します。",
+      "side": "credit",
+      "example": "借方 普通預金 400,000 ／ 貸方 借入金 400,000",
+      "related": [
+        "貸付金",
+        "支払利息",
+        "手形借入金",
+        "当座借越"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "notes-loans-payable",
+      "term": "手形借入金",
+      "reading": "てがたかりいれきん",
+      "category": "liability",
+      "definition": "借用証書の代わりに約束手形を振り出してお金を借りたときの、返す義務を表す負債です。商品売買で振り出す支払手形とは区別します。",
+      "side": "credit",
+      "example": "借方 現金 100,000 ／ 貸方 手形借入金 100,000",
+      "related": [
+        "借入金",
+        "手形貸付金",
+        "支払手形"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月1日以降の試験では、出題区分表から手形に関する規定がすべて削除されるため範囲外です。2026年度（2027年3月まで）の試験では出題範囲です。",
+      "reviewed": false
+    },
+    {
+      "id": "other-payables",
+      "term": "未払金",
+      "reading": "みばらいきん",
+      "category": "liability",
+      "definition": "商品以外のもの（備品・消耗品など）を買って、代金を後で支払う義務を表す負債です。商品の仕入代金を後で支払うときは買掛金を使います。決算で使う未払費用（当期分の利息など）とも区別します。",
+      "side": "credit",
+      "example": "借方 備品 125,000 ／ 貸方 未払金 125,000",
+      "related": [
+        "買掛金",
+        "未収入金",
+        "未払費用"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "advances-received",
+      "term": "前受金",
+      "reading": "まえうけきん",
+      "category": "liability",
+      "definition": "商品を渡す前に、代金の一部を手付金・内金として受け取ったときに使う負債で、後で商品を渡す義務を表します。商品を渡したときに前受金を減らし、売上を計上します。決算で使う前受収益とは別の科目です。",
+      "side": "credit",
+      "example": "借方 現金 10,000 ／ 貸方 前受金 10,000",
+      "related": [
+        "前払金",
+        "手付金",
+        "前受収益",
+        "仮受金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "deposits-received",
+      "term": "預り金",
+      "reading": "あずかりきん",
+      "category": "liability",
+      "definition": "給料から差し引いた源泉所得税や従業員負担の社会保険料など、他人から一時的に預かっているお金を表す負債です。後で国などに納めたときに減らし、費用にはなりません。「所得税預り金」のように内容ごとに科目を分けることもあり、問題文の指示に従います。",
+      "side": "credit",
+      "example": "借方 給料 200,000 ／ 貸方 預り金 10,000・現金 190,000",
+      "related": [
+        "給料",
+        "源泉徴収",
+        "社会保険料",
+        "立替金"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "suspense-receipts",
+      "term": "仮受金",
+      "reading": "かりうけきん",
+      "category": "liability",
+      "definition": "お金を受け取ったものの、その内容がまだわからないときに一時的に使う負債です。内容が判明したら、正しい科目へ振り替えます。",
+      "side": "credit",
+      "example": "借方 普通預金 25,000 ／ 貸方 仮受金 25,000",
+      "related": [
+        "仮払金",
+        "前受金"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "bank-overdraft",
+      "term": "当座借越",
+      "reading": "とうざかりこし",
+      "category": "liability",
+      "definition": "当座借越の契約により、当座預金の残高を超えて引き出された金額を表す負債で、銀行からお金を借りているのと同じ状態です。期中は当座預金の減少として記録し、決算日に当座預金勘定が貸方残高なら、その額を当座借越に振り替えます。借入金に振り替える方法もあり、問題文の指示に従います。",
+      "side": "credit",
+      "example": "借方 当座預金 35,000 ／ 貸方 当座借越 35,000",
+      "related": [
+        "当座預金",
+        "借入金",
+        "再振替仕訳",
+        "当座預金出納帳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "accrued-expenses",
+      "term": "未払費用",
+      "reading": "みばらいひよう",
+      "category": "liability",
+      "definition": "利息や家賃などで、当期の分の費用がすでに発生しているのに、まだ支払っていないときに決算で使う負債です（費用の見越し）。試験では「未払利息」のような科目名が使われることもあります。商品以外の購入代金の未払い（未払金）とは区別します。",
+      "side": "credit",
+      "example": "借方 支払利息 3,000 ／ 貸方 未払費用 3,000",
+      "related": [
+        "経過勘定",
+        "見越し",
+        "前払費用",
+        "未払金",
+        "再振替仕訳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "unearned-revenues",
+      "term": "前受収益",
+      "reading": "まえうけしゅうえき",
+      "category": "liability",
+      "definition": "家賃や利息などを次期の分まで先に受け取っているとき、その次期の分を決算で当期の収益から除くために使う負債です（収益の繰延べ）。試験では「前受家賃」のような科目名が使われることもあります。",
+      "side": "credit",
+      "example": "借方 受取家賃 30,000 ／ 貸方 前受収益 30,000",
+      "related": [
+        "経過勘定",
+        "繰延べ",
+        "未収収益",
+        "前受金",
+        "再振替仕訳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "corporate-taxes-payable",
+      "term": "未払法人税等",
+      "reading": "みばらいほうじんぜいとう",
+      "category": "liability",
+      "definition": "決算で確定した法人税・住民税・事業税のうち、まだ納めていない額を表す負債です。当期の税額から、中間申告で納めた仮払法人税等を差し引いた残りになります。",
+      "side": "credit",
+      "example": "借方 法人税、住民税及び事業税 150,000 ／ 貸方 仮払法人税等 60,000・未払法人税等 90,000",
+      "related": [
+        "仮払法人税等",
+        "法人税、住民税及び事業税",
+        "法人税等"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "provisional-consumption-tax-received",
+      "term": "仮受消費税",
+      "reading": "かりうけしょうひぜい",
+      "category": "liability",
+      "definition": "税抜方式で、商品の売上などのときに受け取った消費税を記録する負債です。決算で仮払消費税と相殺し、差額を未払消費税とします。",
+      "side": "credit",
+      "example": "借方 売掛金 33,000 ／ 貸方 売上 30,000・仮受消費税 3,000",
+      "related": [
+        "仮払消費税",
+        "未払消費税",
+        "税抜方式",
+        "消費税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "consumption-tax-payable",
+      "term": "未払消費税",
+      "reading": "みばらいしょうひぜい",
+      "category": "liability",
+      "definition": "決算で仮受消費税から仮払消費税を差し引き、国に納める義務が確定した消費税の額を表す負債です。",
+      "side": "credit",
+      "example": "借方 仮受消費税 8,000 ／ 貸方 仮払消費税 5,000・未払消費税 3,000",
+      "related": [
+        "仮受消費税",
+        "仮払消費税",
+        "税抜方式",
+        "消費税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "dividends-payable",
+      "term": "未払配当金",
+      "reading": "みばらいはいとうきん",
+      "category": "liability",
+      "definition": "株主総会で配当が決議され、まだ株主に支払っていない配当金の額を表す負債です。配当金を支払ったときに減らします。",
+      "side": "credit",
+      "example": "借方 繰越利益剰余金 220,000 ／ 貸方 未払配当金 200,000・利益準備金 20,000",
+      "related": [
+        "繰越利益剰余金",
+        "利益準備金",
+        "剰余金の配当"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "capital-stock",
+      "term": "資本金",
+      "reading": "しほんきん",
+      "category": "equity",
+      "definition": "株主が会社に出資した元手を表す純資産です。会社の設立や、設立後に株式を新たに発行して元手を増やす増資のときに増えます。3級では、問題文の指示がない限り、払い込まれた全額を資本金とします。",
+      "side": "credit",
+      "example": "借方 普通預金 600,000 ／ 貸方 資本金 600,000",
+      "related": [
+        "純資産",
+        "繰越利益剰余金",
+        "利益準備金"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "legal-retained-earnings",
+      "term": "利益準備金",
+      "reading": "りえきじゅんびきん",
+      "category": "equity",
+      "definition": "繰越利益剰余金から配当を行うときに、会社法の定めにより積み立てる純資産です。3級では、配当の決議と同時に積み立てる仕訳を学びます。",
+      "side": "credit",
+      "example": "借方 繰越利益剰余金 220,000 ／ 貸方 未払配当金 200,000・利益準備金 20,000",
+      "related": [
+        "繰越利益剰余金",
+        "未払配当金",
+        "剰余金の配当",
+        "資本金"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "retained-earnings",
+      "term": "繰越利益剰余金",
+      "reading": "くりこしりえきじょうよきん",
+      "category": "equity",
+      "definition": "会社がこれまでに稼いだ利益のうち、配当などに使わずに会社の中に残している額を表す純資産です。決算で当期純利益を振り替えると増え、当期純損失の振替や配当の決議で減ります。",
+      "side": "credit",
+      "example": "借方 損益 34,000 ／ 貸方 繰越利益剰余金 34,000",
+      "related": [
+        "損益",
+        "当期純利益",
+        "利益準備金",
+        "未払配当金",
+        "資本金"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "drawings",
+      "term": "引出金",
+      "reading": "ひきだしきん",
+      "category": "equity",
+      "definition": "個人企業で、店主が店のお金や商品を私用に持ち出したときに使う勘定です。資本金を減らす性質を持つので、増えたときは借方に記入し、決算で資本金と相殺します。",
+      "side": "debit",
+      "example": "借方 引出金 20,000 ／ 貸方 現金 20,000",
+      "related": [
+        "資本金"
+      ],
+      "note": "資本金のマイナスを表す勘定のため、分類は純資産としていますが、増加は借方です。現在の3級は株式会社を前提としているため、このサイトの解説では扱っていません。",
+      "reviewed": false
+    },
+    {
+      "id": "sales",
+      "term": "売上",
+      "reading": "うりあげ",
+      "category": "revenue",
+      "definition": "商品を販売したことによる収益です。三分法では、仕入値ではなく売った値段（売価）をそのまま記録します。売った商品が返品されたときは、その分を借方に記入して取り消します。",
+      "side": "credit",
+      "example": "借方 売掛金 66,000 ／ 貸方 売上 66,000",
+      "related": [
+        "仕入",
+        "売掛金",
+        "三分法",
+        "売上帳",
+        "売上原価",
+        "売上総利益"
+      ],
+      "chapter": "step2-ch2",
+      "note": "損益計算書では「売上高」と表示します。",
+      "reviewed": false
+    },
+    {
+      "id": "interest-income",
+      "term": "受取利息",
+      "reading": "うけとりりそく",
+      "category": "revenue",
+      "definition": "貸付金や預金について受け取る利息による収益です。当期の分なのにまだ受け取っていない利息は、決算で未収収益として計上します。",
+      "side": "credit",
+      "example": "借方 普通預金 6,000 ／ 貸方 受取利息 6,000",
+      "related": [
+        "支払利息",
+        "貸付金",
+        "未収収益"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "rent-income",
+      "term": "受取家賃",
+      "reading": "うけとりやちん",
+      "category": "revenue",
+      "definition": "会社が持っている建物などを貸して受け取る家賃による収益です。次期の分まで受け取っているときは、決算でその分を前受収益に振り替えます。",
+      "side": "credit",
+      "example": "借方 現金 45,000 ／ 貸方 受取家賃 45,000",
+      "related": [
+        "支払家賃",
+        "前受収益"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "commission-income",
+      "term": "受取手数料",
+      "reading": "うけとりてすうりょう",
+      "category": "revenue",
+      "definition": "仲介などのサービスを行って受け取る手数料による収益です。手数料を支払う側は、支払手数料（費用）で記録します。",
+      "side": "credit",
+      "example": "借方 現金 8,000 ／ 貸方 受取手数料 8,000",
+      "related": [
+        "支払手数料"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "miscellaneous-income",
+      "term": "雑益",
+      "reading": "ざつえき",
+      "category": "revenue",
+      "definition": "金額が小さく、ほかの収益の科目に当てはまらない収益です。3級では、決算になっても原因がわからない現金の過剰分（現金過不足の貸方残高）を振り替えるときによく使います。",
+      "side": "credit",
+      "example": "借方 現金過不足 1,000 ／ 貸方 雑益 1,000",
+      "related": [
+        "雑損",
+        "現金過不足"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "recovery-of-bad-debts",
+      "term": "償却債権取立益",
+      "reading": "しょうきゃくさいけんとりたてえき",
+      "category": "revenue",
+      "definition": "前期以前に貸倒れとして処理した売掛金などを、当期になって回収できたときに使う収益です。その売掛金はすでに帳簿から消しているので、売掛金を減らすのではなく、この科目で収益として記録します。",
+      "side": "credit",
+      "example": "借方 現金 3,000 ／ 貸方 償却債権取立益 3,000",
+      "related": [
+        "貸倒れ",
+        "貸倒損失",
+        "貸倒引当金"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "gain-on-sale-of-fixed-assets",
+      "term": "固定資産売却益",
+      "reading": "こていしさんばいきゃくえき",
+      "category": "revenue",
+      "definition": "固定資産を帳簿価額より高い金額で売ったときの、差額のもうけを表す収益です。間接法では、売った資産の取得原価と減価償却累計額を取り消したうえで差額を計算します。",
+      "side": "credit",
+      "example": "借方 減価償却累計額 120,000・現金 100,000 ／ 貸方 備品 200,000・固定資産売却益 20,000",
+      "related": [
+        "固定資産売却損",
+        "帳簿価額",
+        "固定資産"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "reversal-of-allowance",
+      "term": "貸倒引当金戻入",
+      "reading": "かしだおれひきあてきんもどしいれ",
+      "category": "revenue",
+      "definition": "差額補充法で、決算整理前の貸倒引当金の残高が見積額より多いとき、多すぎる分を減らす際に使う収益です。",
+      "side": "credit",
+      "example": "借方 貸倒引当金 1,500 ／ 貸方 貸倒引当金戻入 1,500",
+      "related": [
+        "貸倒引当金",
+        "貸倒引当金繰入",
+        "差額補充法"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "purchases",
+      "term": "仕入",
+      "reading": "しいれ",
+      "category": "expense",
+      "definition": "三分法で、販売するための商品を買ったときに記録する費用です。当社負担の引取運賃は仕入の金額に含めます。決算では期首・期末の商品を調整し、仕入勘定で売上原価を算定します。",
+      "side": "debit",
+      "example": "借方 仕入 41,000 ／ 貸方 買掛金 40,000・現金 1,000",
+      "related": [
+        "売上",
+        "買掛金",
+        "三分法",
+        "繰越商品",
+        "売上原価",
+        "引取運賃",
+        "仕入帳"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "salaries",
+      "term": "給料",
+      "reading": "きゅうりょう",
+      "category": "expense",
+      "definition": "従業員に支払う給料の費用です。源泉所得税などを差し引く前の総額で記録し、差し引いた分は預り金とします。",
+      "side": "debit",
+      "example": "借方 給料 200,000 ／ 貸方 預り金 10,000・現金 190,000",
+      "related": [
+        "預り金",
+        "源泉徴収",
+        "法定福利費"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "rent-expense",
+      "term": "支払家賃",
+      "reading": "しはらいやちん",
+      "category": "expense",
+      "definition": "店舗や事務所を借りて支払う家賃の費用です。契約時に差し入れる敷金は返してもらえるお金なので、支払家賃ではなく差入保証金とします。",
+      "side": "debit",
+      "example": "借方 支払家賃 50,000 ／ 貸方 普通預金 50,000",
+      "related": [
+        "受取家賃",
+        "差入保証金",
+        "敷金",
+        "前払費用"
+      ],
+      "chapter": "step4-ch1",
+      "note": "2027年4月以降も、3級ではリースは出題範囲に含まれず、事務所や店舗の家賃はこれまでどおり支払家賃で処理すると説明されています。",
+      "reviewed": false
+    },
+    {
+      "id": "interest-expense",
+      "term": "支払利息",
+      "reading": "しはらいりそく",
+      "category": "expense",
+      "definition": "借入金などについて支払う利息の費用です。元本の返済は費用ではありません。当期の分をまだ支払っていないときは、決算で未払費用を計上します。",
+      "side": "debit",
+      "example": "借方 支払利息 3,000 ／ 貸方 現金 3,000",
+      "related": [
+        "受取利息",
+        "借入金",
+        "未払費用"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "taxes-and-dues",
+      "term": "租税公課",
+      "reading": "そぜいこうか",
+      "category": "expense",
+      "definition": "固定資産税・自動車税・印紙税（収入印紙）など、会社のもうけとは関係なくかかる税金などの費用です。会社のもうけにかかる税金は、法人税、住民税及び事業税で区別します。決算日に未使用の収入印紙があれば貯蔵品に振り替えます。",
+      "side": "debit",
+      "example": "借方 租税公課 2,000 ／ 貸方 現金 2,000",
+      "related": [
+        "印紙税",
+        "固定資産税",
+        "法人税、住民税及び事業税",
+        "貯蔵品",
+        "通信費"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "depreciation-expense",
+      "term": "減価償却費",
+      "reading": "げんかしょうきゃくひ",
+      "category": "expense",
+      "definition": "建物・備品・車両運搬具の価値の減少分を、決算で当期の費用として計上するときの科目です。間接法では、貸方に減価償却累計額を記入します。",
+      "side": "debit",
+      "example": "借方 減価償却費 50,000 ／ 貸方 減価償却累計額 50,000",
+      "related": [
+        "減価償却",
+        "減価償却累計額",
+        "定額法",
+        "間接法"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "advertising-expense",
+      "term": "広告宣伝費",
+      "reading": "こうこくせんでんひ",
+      "category": "expense",
+      "definition": "新聞・雑誌・インターネットの広告や、チラシの作成・配布など、会社や商品の宣伝のためにかかった費用です。",
+      "side": "debit",
+      "example": "借方 広告宣伝費 30,000 ／ 貸方 普通預金 30,000",
+      "related": [
+        "雑費"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "travel-expense",
+      "term": "旅費交通費",
+      "reading": "りょひこうつうひ",
+      "category": "expense",
+      "definition": "電車・バス・タクシーの運賃や出張の宿泊費など、仕事での移動にかかった費用です。出張前に概算額を渡したときは、金額が確定するまで仮払金で処理します。",
+      "side": "debit",
+      "example": "借方 旅費交通費 27,000・現金 3,000 ／ 貸方 仮払金 30,000",
+      "related": [
+        "仮払金",
+        "小口現金"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "communication-expense",
+      "term": "通信費",
+      "reading": "つうしんひ",
+      "category": "expense",
+      "definition": "郵便切手・はがき、電話料金、インターネット料金など、通信にかかった費用です。収入印紙は通信費ではなく租税公課です。決算日に未使用の郵便切手があれば貯蔵品に振り替えます。",
+      "side": "debit",
+      "example": "借方 通信費 2,400 ／ 貸方 現金 2,400",
+      "related": [
+        "租税公課",
+        "貯蔵品",
+        "印紙税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "utilities-expense",
+      "term": "水道光熱費",
+      "reading": "すいどうこうねつひ",
+      "category": "expense",
+      "definition": "電気・ガス・水道の料金の費用です。電話やインターネットの料金は、水道光熱費ではなく通信費です。",
+      "side": "debit",
+      "example": "借方 水道光熱費 12,000 ／ 貸方 普通預金 12,000",
+      "related": [
+        "通信費"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "supplies-expense",
+      "term": "消耗品費",
+      "reading": "しょうもうひんひ",
+      "category": "expense",
+      "definition": "文房具やコピー用紙など、使えばなくなる事務用品を買ったときの費用です。長く使う机やパソコンは備品（資産）です。3級では、未使用の消耗品が残っていても、問題文に指示がなければふつうは決算で振り替えません。",
+      "side": "debit",
+      "example": "借方 消耗品費 3,000 ／ 貸方 現金 3,000",
+      "related": [
+        "備品",
+        "貯蔵品"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "insurance-expense",
+      "term": "保険料",
+      "reading": "ほけんりょう",
+      "category": "expense",
+      "definition": "火災保険などの保険料を支払ったときの費用です。次期の分まで支払っているときは、決算でその分を前払費用に振り替えます。",
+      "side": "debit",
+      "example": "借方 保険料 24,000 ／ 貸方 現金 24,000",
+      "related": [
+        "前払費用",
+        "繰延べ"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "repair-expense",
+      "term": "修繕費",
+      "reading": "しゅうぜんひ",
+      "category": "expense",
+      "definition": "壊れた固定資産を元の状態に戻す修理にかかった費用です。価値を高めたり使える期間を延ばしたりする改良（資本的支出）は、費用ではなく固定資産の金額に加えます。",
+      "side": "debit",
+      "example": "借方 修繕費 15,000 ／ 貸方 現金 15,000",
+      "related": [
+        "固定資産",
+        "建物"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "bad-debt-loss",
+      "term": "貸倒損失",
+      "reading": "かしだおれそんしつ",
+      "category": "expense",
+      "definition": "売掛金などが回収できなくなった（貸倒れた）ときの費用です。当期に発生した売掛金の貸倒れは全額を貸倒損失とします。前期以前に発生した分は貸倒引当金を取り崩し、足りない分だけを貸倒損失とします。",
+      "side": "debit",
+      "example": "借方 貸倒損失 6,000 ／ 貸方 売掛金 6,000",
+      "related": [
+        "貸倒れ",
+        "貸倒引当金",
+        "償却債権取立益"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "provision-for-doubtful-accounts",
+      "term": "貸倒引当金繰入",
+      "reading": "かしだおれひきあてきんくりいれ",
+      "category": "expense",
+      "definition": "決算で貸倒引当金を設定・補充するときに使う費用です。差額補充法では、見積額と決算整理前の残高の差額だけを計上します。",
+      "side": "debit",
+      "example": "借方 貸倒引当金繰入 6,000 ／ 貸方 貸倒引当金 6,000",
+      "related": [
+        "貸倒引当金",
+        "貸倒引当金戻入",
+        "差額補充法"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "miscellaneous-expense",
+      "term": "雑費",
+      "reading": "ざっぴ",
+      "category": "expense",
+      "definition": "金額が小さく、ほかの費用の科目に当てはまらない費用です。内容がはっきりしていて当てはまる科目（通信費・消耗品費など）があれば、そちらを使います。",
+      "side": "debit",
+      "example": "借方 雑費 1,000 ／ 貸方 現金 1,000",
+      "related": [
+        "雑損",
+        "広告宣伝費"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "commission-expense",
+      "term": "支払手数料",
+      "reading": "しはらいてすうりょう",
+      "category": "expense",
+      "definition": "銀行の振込手数料、不動産会社への仲介手数料、クレジット払いの販売で信販会社に支払う手数料など、手数料の費用です。ただし固定資産の購入にともなう手数料は、付随費用として取得原価に含めます。",
+      "side": "debit",
+      "example": "借方 支払手数料 50,000 ／ 貸方 普通預金 50,000",
+      "related": [
+        "受取手数料",
+        "付随費用",
+        "クレジット売掛金"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "shipping-expense",
+      "term": "発送費",
+      "reading": "はっそうひ",
+      "category": "expense",
+      "definition": "商品を販売するときに当社が負担する発送運賃などの費用です。仕入れるときの引取運賃（当社負担）は発送費ではなく、仕入の金額に含めます。",
+      "side": "debit",
+      "example": "借方 発送費 800 ／ 貸方 現金 800",
+      "related": [
+        "引取運賃",
+        "仕入",
+        "売上"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "legal-welfare-expense",
+      "term": "法定福利費",
+      "reading": "ほうていふくりひ",
+      "category": "expense",
+      "definition": "健康保険料や厚生年金保険料などの社会保険料のうち、会社が負担する分の費用です。従業員が負担する分は給料から差し引いて預り金とし、納付時に預り金を減らします。",
+      "side": "debit",
+      "example": "借方 預り金 15,000・法定福利費 15,000 ／ 貸方 普通預金 30,000",
+      "related": [
+        "社会保険料",
+        "預り金",
+        "給料"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "loss-on-sale-of-fixed-assets",
+      "term": "固定資産売却損",
+      "reading": "こていしさんばいきゃくそん",
+      "category": "expense",
+      "definition": "固定資産を帳簿価額より低い金額で売ったときの、差額の損を表す費用です。間接法では、売った資産の取得原価と減価償却累計額を取り消したうえで差額を計算します。",
+      "side": "debit",
+      "example": "借方 減価償却累計額 120,000・現金 60,000・固定資産売却損 20,000 ／ 貸方 備品 200,000",
+      "related": [
+        "固定資産売却益",
+        "帳簿価額",
+        "固定資産"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "corporate-income-taxes",
+      "term": "法人税、住民税及び事業税",
+      "reading": "ほうじんぜい・じゅうみんぜいおよびじぎょうぜい",
+      "category": "expense",
+      "definition": "会社のもうけ（利益）にかかる法人税・住民税・事業税をまとめて記録する費用の科目です。決算で当期の税額を計上し、中間申告の納付額（仮払法人税等）を差し引いた残りを未払法人税等とします。固定資産税や印紙税は租税公課で区別します。",
+      "side": "debit",
+      "example": "借方 法人税、住民税及び事業税 150,000 ／ 貸方 仮払法人税等 60,000・未払法人税等 90,000",
+      "related": [
+        "法人税等",
+        "仮払法人税等",
+        "未払法人税等",
+        "租税公課",
+        "中間申告"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "cost-of-goods-sold",
+      "term": "売上原価",
+      "reading": "うりあげげんか",
+      "category": "expense",
+      "definition": "当期に売れた商品の仕入値（原価）の合計を表す費用で、期首商品棚卸高＋当期商品仕入高−期末商品棚卸高で求めます。このサイトでは仕入勘定で算定する方法を中心に学び、損益計算書では算定後の仕入の残高を「売上原価」と表示します。",
+      "side": "debit",
+      "example": "借方 売上原価 40,000 ／ 貸方 繰越商品 40,000",
+      "related": [
+        "仕入",
+        "繰越商品",
+        "棚卸",
+        "売上原価対立法",
+        "売上総利益"
+      ],
+      "chapter": "step3-ch2",
+      "note": "例は、売上原価勘定を使って算定する方法での期首商品の振替です。2027年4月1日以降の試験からは、販売のつど売上原価勘定に振り替える方法（売上原価対立法）も3級に加わります。",
+      "reviewed": false
+    },
+    {
+      "id": "miscellaneous-loss",
+      "term": "雑損",
+      "reading": "ざつそん",
+      "category": "expense",
+      "definition": "金額が小さく、ほかの費用の科目に当てはまらない損失です。3級では、決算になっても原因がわからない現金の不足分（現金過不足の借方残高）を振り替えるときによく使います。",
+      "side": "debit",
+      "example": "借方 雑損 1,300 ／ 貸方 現金過不足 1,300",
+      "related": [
+        "雑益",
+        "現金過不足",
+        "雑費"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "cash-over-and-short",
+      "term": "現金過不足",
+      "reading": "げんきんかぶそく",
+      "category": "transaction",
+      "definition": "帳簿上の現金残高と実際の現金の額が合わず、原因がすぐにわからないときに、差額を一時的に記録する勘定です。帳簿の現金を実際の額に合わせ、原因がわかったら正しい科目へ振り替えます。決算になっても原因がわからない分は、不足なら雑損、過剰なら雑益に振り替えます。",
+      "example": "借方 現金過不足 1,500 ／ 貸方 現金 1,500",
+      "related": [
+        "現金",
+        "雑損",
+        "雑益"
+      ],
+      "chapter": "step2-ch1",
+      "note": "原因がわかるまで一時的に使う勘定で、5つの要素のどれにも当たらないため、増加側（side）は設けていません。現金が不足していれば借方、過剰なら貸方に記入します。",
+      "reviewed": false
+    },
+    {
+      "id": "income-summary",
+      "term": "損益",
+      "reading": "そんえき",
+      "category": "closing",
+      "definition": "決算振替で、収益と費用の各勘定の残高を集めるために使う集合勘定です。貸方に収益、借方に費用が集まり、その差額が当期純利益（または当期純損失）になります。差額は繰越利益剰余金に振り替えます。",
+      "example": "借方 売上 900,000 ／ 貸方 損益 900,000",
+      "related": [
+        "決算振替",
+        "繰越利益剰余金",
+        "当期純利益"
+      ],
+      "chapter": "step3-ch4",
+      "note": "決算のときだけ使う集合勘定で、5つの要素のどれにも当たらないため、増加側（side）は設けていません。",
+      "reviewed": false
+    },
+    {
+      "id": "bookkeeping",
+      "term": "簿記",
+      "reading": "ぼき",
+      "category": "basic",
+      "definition": "会社のお金やモノの動きを、決まったルールで帳簿に記録する技術です。記録をもとに、期末の財政状態（貸借対照表）と、会計期間の経営成績（損益計算書）を明らかにします。",
+      "related": [
+        "仕訳",
+        "貸借対照表",
+        "損益計算書"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "transaction",
+      "term": "取引",
+      "reading": "とりひき",
+      "category": "basic",
+      "definition": "簿記でいう取引は、資産・負債・純資産・収益・費用のいずれかが増減する出来事です。契約を結んだだけでは取引になりませんが、盗難や火災で資産が減ったときは取引になります。ふだんの言葉の「取引」と範囲が少しずれる点に注意します。",
+      "related": [
+        "仕訳",
+        "資産",
+        "負債",
+        "純資産",
+        "収益",
+        "費用"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "journal-entry",
+      "term": "仕訳",
+      "reading": "しわけ",
+      "category": "basic",
+      "definition": "1つの取引を、借方（左）と貸方（右）に分けて、勘定科目と金額で記録することです。借方の合計と貸方の合計は必ず一致し、金額にマイナスは使いません。試験やこのサイトでは、同じ側の同じ科目は1行にまとめて書きます。",
+      "example": "借方 仕入 70,000 ／ 貸方 買掛金 70,000",
+      "related": [
+        "借方",
+        "貸方",
+        "勘定科目",
+        "仕訳帳",
+        "取引"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "debit",
+      "term": "借方",
+      "reading": "かりかた",
+      "category": "basic",
+      "definition": "仕訳や勘定の左側のことです。資産・費用の増加と、負債・純資産・収益の減少を記入します。「借りる」という意味とは関係なく、単に左側を指す名前です。",
+      "related": [
+        "貸方",
+        "仕訳"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "credit",
+      "term": "貸方",
+      "reading": "かしかた",
+      "category": "basic",
+      "definition": "仕訳や勘定の右側のことです。負債・純資産・収益の増加と、資産・費用の減少を記入します。「貸す」という意味とは関係なく、単に右側を指す名前です。",
+      "related": [
+        "借方",
+        "仕訳"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "account-title",
+      "term": "勘定科目",
+      "reading": "かんじょうかもく",
+      "category": "basic",
+      "definition": "「現金」「売上」のように、取引で増減した内容を表す決められた名前です。仕訳では勘定科目ごとに金額を書きます。試験では、問題文で示された勘定科目の中から選んで答える形式が多くあります。",
+      "related": [
+        "勘定",
+        "仕訳"
+      ],
+      "chapter": "step1-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "account",
+      "term": "勘定",
+      "reading": "かんじょう",
+      "category": "basic",
+      "definition": "勘定科目ごとに増減を記録・計算する単位で、その記録の場所も指します。総勘定元帳には勘定ごとに借方・貸方の欄があり、両者の差額が残高です。",
+      "related": [
+        "勘定科目",
+        "総勘定元帳",
+        "残高",
+        "転記"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "balance",
+      "term": "残高",
+      "reading": "ざんだか",
+      "category": "basic",
+      "definition": "勘定の借方の合計と貸方の合計の差額で、多い側に残る金額です。ふつう資産・費用は借方に、負債・純資産・収益は貸方に残高が出ます。",
+      "related": [
+        "勘定",
+        "試算表",
+        "繰越"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "assets",
+      "term": "資産",
+      "reading": "しさん",
+      "category": "basic",
+      "definition": "現金・預金・建物・売掛金など、会社が持っている財産や、将来お金などを受け取れる権利です。増えたら借方、減ったら貸方に記入し、貸借対照表の左側に表示します。",
+      "related": [
+        "負債",
+        "純資産",
+        "貸借対照表",
+        "債権"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "liabilities",
+      "term": "負債",
+      "reading": "ふさい",
+      "category": "basic",
+      "definition": "買掛金・借入金など、将来お金などを支払わなければならない義務です。増えたら貸方、減ったら借方に記入し、貸借対照表の右側に表示します。",
+      "related": [
+        "資産",
+        "純資産",
+        "貸借対照表",
+        "債務"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "net-assets",
+      "term": "純資産",
+      "reading": "じゅんしさん",
+      "category": "basic",
+      "definition": "資産から負債を差し引いた残りで、資本金や繰越利益剰余金などからなります。増えたら貸方、減ったら借方に記入し、貸借対照表の右側に負債と並べて表示します。",
+      "related": [
+        "資産",
+        "負債",
+        "資本金",
+        "繰越利益剰余金"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "revenues",
+      "term": "収益",
+      "reading": "しゅうえき",
+      "category": "basic",
+      "definition": "売上や受取利息など、純資産を増やす原因となるものです。発生したら貸方に記入し、損益計算書の右側に表示します。お金が入っても、借入れのように返す必要があるものは収益ではありません。",
+      "related": [
+        "費用",
+        "損益計算書",
+        "当期純利益"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "expenses",
+      "term": "費用",
+      "reading": "ひよう",
+      "category": "basic",
+      "definition": "仕入・給料・支払家賃など、収益を得るために使ったもので、純資産を減らす原因となるものです。発生したら借方に記入し、損益計算書の左側に表示します。備品の購入や借入金の返済のように、お金が出ていっても費用にならないものもあります。",
+      "related": [
+        "収益",
+        "損益計算書",
+        "当期純利益"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "balance-sheet",
+      "term": "貸借対照表",
+      "reading": "たいしゃくたいしょうひょう",
+      "category": "basic",
+      "definition": "期末時点の財政状態を表す書類で、B/S とも呼ばれます。左側に資産、右側に負債と純資産を並べ、左右の合計は必ず一致します（資産＝負債＋純資産）。",
+      "related": [
+        "損益計算書",
+        "資産",
+        "負債",
+        "純資産"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "income-statement",
+      "term": "損益計算書",
+      "reading": "そんえきけいさんしょ",
+      "category": "basic",
+      "definition": "会計期間の経営成績を表す書類で、P/L とも呼ばれます。左側に費用、右側に収益を並べ、その差額が当期純利益（または当期純損失）です。",
+      "related": [
+        "貸借対照表",
+        "収益",
+        "費用",
+        "当期純利益"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "accounting-period",
+      "term": "会計期間",
+      "reading": "かいけいきかん",
+      "category": "basic",
+      "definition": "記録を区切る一定の期間で、ふつうは1年です。会計期間の始まりを期首、終わりを期末といいます。今の会計期間を当期、1つ前を前期、1つ後を次期（翌期）と呼びます。",
+      "related": [
+        "期首",
+        "期末",
+        "決算"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "beginning-of-period",
+      "term": "期首",
+      "reading": "きしゅ",
+      "category": "basic",
+      "definition": "会計期間の始まりの日のことです。資産・負債・純資産は、前期から繰り越された残高から記録が始まります。経過勘定や貯蔵品の再振替仕訳は期首に行います。",
+      "related": [
+        "期末",
+        "会計期間",
+        "再振替仕訳",
+        "繰越"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "end-of-period",
+      "term": "期末",
+      "reading": "きまつ",
+      "category": "basic",
+      "definition": "会計期間の終わりの日のことで、決算を行う日なので決算日ともいいます。期末の財政状態を貸借対照表にまとめます。",
+      "related": [
+        "期首",
+        "会計期間",
+        "決算"
+      ],
+      "chapter": "step1-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "net-income",
+      "term": "当期純利益",
+      "reading": "とうきじゅんりえき",
+      "category": "basic",
+      "definition": "会計期間の収益の合計から費用の合計を差し引いた、当期のもうけです。費用の方が多いときは当期純損失になります。決算振替で繰越利益剰余金に振り替えます。",
+      "related": [
+        "損益計算書",
+        "損益",
+        "繰越利益剰余金",
+        "売上総利益"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "principle-of-equilibrium",
+      "term": "貸借平均の原理",
+      "reading": "たいしゃくへいきんのげんり",
+      "category": "basic",
+      "definition": "仕訳では必ず借方と貸方に同じ金額を記録するので、すべての勘定の借方合計と貸方合計は一致する、という原理です。試算表で転記の誤りを確かめるときの根拠になります。",
+      "related": [
+        "試算表",
+        "仕訳"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "book-value",
+      "term": "帳簿価額",
+      "reading": "ちょうぼかがく",
+      "category": "basic",
+      "definition": "帳簿に記録されている今の価値のことで、簿価ともいいます。間接法で記帳した固定資産では、取得原価から減価償却累計額を差し引いた額です。固定資産を売却したときは、この額と売却額の差額が売却損益になります。",
+      "related": [
+        "取得原価",
+        "減価償却累計額",
+        "固定資産売却益",
+        "固定資産売却損"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "valuation-account",
+      "term": "評価勘定",
+      "reading": "ひょうかかんじょう",
+      "category": "basic",
+      "definition": "特定の資産から差し引いて、その資産の価値を正しく表すための勘定です。3級では貸倒引当金と減価償却累計額が当たり、増えたときは貸方に記入します。",
+      "related": [
+        "貸倒引当金",
+        "減価償却累計額"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "receivables",
+      "term": "債権",
+      "reading": "さいけん",
+      "category": "basic",
+      "definition": "将来お金などを受け取る権利のことで、資産に分類されます。売掛金・貸付金・未収入金などが当たります。",
+      "related": [
+        "債務",
+        "売掛金",
+        "貸付金",
+        "未収入金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "payables",
+      "term": "債務",
+      "reading": "さいむ",
+      "category": "basic",
+      "definition": "将来お金などを支払う義務のことで、負債に分類されます。買掛金・借入金・未払金などが当たります。",
+      "related": [
+        "債権",
+        "買掛金",
+        "借入金",
+        "未払金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "fixed-assets",
+      "term": "固定資産",
+      "reading": "こていしさん",
+      "category": "basic",
+      "definition": "建物・備品・車両運搬具・土地など、会社が1年を超えて長く使うために持っている資産です。土地以外は、決算で減価償却を行います。",
+      "related": [
+        "取得原価",
+        "減価償却",
+        "固定資産台帳",
+        "建物",
+        "備品"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "customer",
+      "term": "得意先",
+      "reading": "とくいさき",
+      "category": "basic",
+      "definition": "商品を売る相手の取引先のことです。得意先ごとの売掛金の明細は、売掛金元帳（得意先元帳）に記録します。",
+      "related": [
+        "仕入先",
+        "売掛金元帳",
+        "売掛金"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "supplier",
+      "term": "仕入先",
+      "reading": "しいれさき",
+      "category": "basic",
+      "definition": "商品を仕入れる相手の取引先のことです。仕入先ごとの買掛金の明細は、買掛金元帳（仕入先元帳）に記録します。",
+      "related": [
+        "得意先",
+        "買掛金元帳",
+        "買掛金"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "on-account",
+      "term": "掛け",
+      "reading": "かけ",
+      "category": "transaction",
+      "definition": "商品の代金をその場で受け払いせず、後でまとめて受け払いする約束のことです。掛けで売れば売掛金、掛けで仕入れれば買掛金が増えます。このような取引を掛取引といいます。",
+      "example": "借方 売掛金 66,000 ／ 貸方 売上 66,000",
+      "related": [
+        "売掛金",
+        "買掛金"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "deposit-on-order",
+      "term": "手付金",
+      "reading": "てつけきん",
+      "category": "transaction",
+      "definition": "商品の受け渡しの前に、代金の一部として先に受け払いするお金です。内金も同じように処理します。支払った側は前払金、受け取った側は前受金で処理し、仕入・売上は商品を受け渡したときに計上します。",
+      "example": "借方 前払金 10,000 ／ 貸方 現金 10,000",
+      "related": [
+        "前払金",
+        "前受金"
+      ],
+      "chapter": "step2-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "check",
+      "term": "小切手",
+      "reading": "こぎって",
+      "category": "transaction",
+      "definition": "当座預金口座を持つ人が、銀行に代金の支払いを依頼する証券です。自分で振り出したときは当座預金の減少、他人が振り出した小切手を受け取ったときは現金の増加として記録します。",
+      "related": [
+        "当座預金",
+        "振り出し",
+        "現金"
+      ],
+      "chapter": "step2-ch1",
+      "note": "2027年4月以降は、紙の小切手の廃止にともない、小切手を使った出題は減ると見込まれています（出題区分表に明記はなく、確定ではありません）。",
+      "reviewed": false
+    },
+    {
+      "id": "issuance",
+      "term": "振り出し",
+      "reading": "ふりだし",
+      "category": "transaction",
+      "definition": "小切手や約束手形を作成して相手に渡すことで、振り出した人を振出人といいます。自分で小切手を振り出して支払ったときは、その時点で当座預金を減らします。",
+      "example": "借方 買掛金 43,000 ／ 貸方 当座預金 43,000",
+      "related": [
+        "小切手",
+        "約束手形",
+        "当座預金"
+      ],
+      "chapter": "step2-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "promissory-note",
+      "term": "約束手形",
+      "reading": "やくそくてがた",
+      "category": "transaction",
+      "definition": "振り出した人（振出人）が、受け取った人（受取人）に対して、決められた期日に代金を支払うことを約束する証券です。商品売買では、振出人は支払手形、受取人は受取手形で記録します。",
+      "related": [
+        "受取手形",
+        "支払手形",
+        "振り出し",
+        "手形貸付金",
+        "手形借入金"
+      ],
+      "chapter": "step2-ch3",
+      "note": "2027年4月1日以降の試験では、出題区分表から手形に関する規定がすべて削除されるため範囲外です。2026年度（2027年3月まで）の試験では出題範囲です。",
+      "reviewed": false
+    },
+    {
+      "id": "endorsement",
+      "term": "裏書",
+      "reading": "うらがき",
+      "category": "transaction",
+      "definition": "受け取った手形の裏面に署名などをして、代金の支払いなどのために他人へ渡すことで、裏書譲渡ともいいます。",
+      "related": [
+        "約束手形",
+        "受取手形"
+      ],
+      "chapter": "step4-ch1",
+      "note": "手形の裏書譲渡・割引は、現在の出題区分表では2級の範囲で、このサイトでは扱っていません。さらに2027年4月1日以降の試験では、手形に関する規定そのものが区分表から削除されます。",
+      "reviewed": false
+    },
+    {
+      "id": "transfer",
+      "term": "振替",
+      "reading": "ふりかえ",
+      "category": "transaction",
+      "definition": "ある勘定の金額を、別の勘定へ移す記録のことです。仮払金を旅費交通費にする、決算で収益・費用を損益勘定に移す、などが例です。現金が動かない取引を記入する伝票を振替伝票といいます。",
+      "example": "借方 旅費交通費 27,000・現金 3,000 ／ 貸方 仮払金 30,000",
+      "related": [
+        "決算振替",
+        "再振替仕訳",
+        "伝票"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "returns",
+      "term": "返品",
+      "reading": "へんぴん",
+      "category": "transaction",
+      "definition": "仕入れた商品や売った商品を、品違いや汚れなどの理由で返すことです。元の仕訳を、返品した分だけ左右逆にして取り消します。",
+      "example": "借方 買掛金 5,000 ／ 貸方 仕入 5,000",
+      "related": [
+        "仕入",
+        "売上",
+        "仕入帳",
+        "売上帳"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "freight-in",
+      "term": "引取運賃",
+      "reading": "ひきとりうんちん",
+      "category": "transaction",
+      "definition": "商品を仕入れるときにかかる運賃です。当社が負担するときは、別の費用にせず仕入の金額に含めます。販売するときの発送運賃は発送費で処理します。",
+      "example": "借方 仕入 41,000 ／ 貸方 買掛金 40,000・現金 1,000",
+      "related": [
+        "仕入",
+        "発送費",
+        "付随費用"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "imprest-system",
+      "term": "定額資金前渡法",
+      "reading": "ていがくしきんぜんとほう",
+      "category": "transaction",
+      "definition": "小口現金係に一定額を前もって渡しておき、使った分と同じ額を後で補給して、いつも一定額に戻す方法で、インプレスト・システムともいいます。費用は、係から支払いの報告を受けたときに計上します。",
+      "example": "借方 旅費交通費 1,300・消耗品費 900 ／ 貸方 小口現金 2,200",
+      "related": [
+        "小口現金"
+      ],
+      "chapter": "step2-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "acquisition-cost",
+      "term": "取得原価",
+      "reading": "しゅとくげんか",
+      "category": "transaction",
+      "definition": "資産を手に入れるためにかかった金額で、購入代金に付随費用を加えた額です。固定資産はこの金額で記録し、減価償却の計算のもとになります。",
+      "related": [
+        "付随費用",
+        "帳簿価額",
+        "固定資産",
+        "減価償却"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "incidental-costs",
+      "term": "付随費用",
+      "reading": "ふずいひよう",
+      "category": "transaction",
+      "definition": "固定資産などを使える状態にするまでにかかった、購入代金以外の費用です。配送料・据付費・登記料・仲介手数料などが当たり、費用にせず取得原価に含めます。",
+      "example": "借方 備品 125,000 ／ 貸方 未払金 125,000",
+      "related": [
+        "取得原価",
+        "引取運賃",
+        "支払手数料"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "security-deposit",
+      "term": "敷金",
+      "reading": "しききん",
+      "category": "transaction",
+      "definition": "事務所や店舗を借りるときに貸主に差し入れるお金で、退去時に原則として返してもらえます。そのため費用ではなく、差入保証金（資産）で処理します。",
+      "example": "借方 差入保証金 100,000 ／ 貸方 普通預金 100,000",
+      "related": [
+        "差入保証金",
+        "支払家賃"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "voucher",
+      "term": "証ひょう",
+      "reading": "しょうひょう",
+      "category": "transaction",
+      "definition": "請求書・領収書・納品書など、取引があったことを示す書類です。試験では、書類の種類や品物の内容から仕訳を答える問題が出ます。",
+      "related": [
+        "仕訳",
+        "取引"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "dividends",
+      "term": "剰余金の配当",
+      "reading": "じょうよきんのはいとう",
+      "category": "transaction",
+      "definition": "株主総会の決議にもとづき、繰越利益剰余金から株主にお金を分配することです。3級では、決議のときに未払配当金を計上し、あわせて利益準備金を積み立てる仕訳を学びます。",
+      "example": "借方 繰越利益剰余金 220,000 ／ 貸方 未払配当金 200,000・利益準備金 20,000",
+      "related": [
+        "繰越利益剰余金",
+        "未払配当金",
+        "利益準備金"
+      ],
+      "chapter": "step4-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "correcting-entry",
+      "term": "訂正仕訳",
+      "reading": "ていせいしわけ",
+      "category": "transaction",
+      "definition": "記帳の誤りを正すために追加する仕訳です。誤った仕訳を取り消す仕訳と本来の正しい仕訳を合わせ、打ち消し合う部分を消して作ります。",
+      "example": "借方 消耗品費 3,000 ／ 貸方 通信費 3,000",
+      "related": [
+        "仕訳"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "social-insurance",
+      "term": "社会保険料",
+      "reading": "しゃかいほけんりょう",
+      "category": "transaction",
+      "definition": "健康保険や厚生年金保険などの保険料で、従業員と会社の両方が負担します。従業員負担分は給料から差し引いて預り金、会社負担分は法定福利費で処理します。",
+      "related": [
+        "預り金",
+        "法定福利費",
+        "給料"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "main-books",
+      "term": "主要簿",
+      "reading": "しゅようぼ",
+      "category": "book",
+      "definition": "どの会社でも必ず作る帳簿で、仕訳帳と総勘定元帳の2つを指します。主要簿では見えない明細は補助簿に記録します。",
+      "related": [
+        "仕訳帳",
+        "総勘定元帳",
+        "補助簿"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "journal",
+      "term": "仕訳帳",
+      "reading": "しわけちょう",
+      "category": "book",
+      "definition": "取引を日付順に、仕訳の形で記録する帳簿で、主要簿の1つです。ここから総勘定元帳へ転記します。",
+      "related": [
+        "総勘定元帳",
+        "転記",
+        "主要簿",
+        "仕訳"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "general-ledger",
+      "term": "総勘定元帳",
+      "reading": "そうかんじょうもとちょう",
+      "category": "book",
+      "definition": "勘定科目ごとに増減と残高を記録する帳簿で、単に元帳ともいいます。仕訳帳の内容を転記して作る、主要簿の1つです。",
+      "related": [
+        "仕訳帳",
+        "転記",
+        "勘定",
+        "主要簿"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "posting",
+      "term": "転記",
+      "reading": "てんき",
+      "category": "book",
+      "definition": "仕訳帳の仕訳を、総勘定元帳の各勘定に書き写すことです。仕訳の借方の金額はその勘定の借方へ、貸方の金額は貸方へ写し、摘要には相手の科目を書きます。",
+      "related": [
+        "摘要",
+        "諸口",
+        "総勘定元帳",
+        "仕訳帳"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "description",
+      "term": "摘要",
+      "reading": "てきよう",
+      "category": "book",
+      "definition": "帳簿で、取引の内容を示す欄です。総勘定元帳の摘要には、自分の科目名ではなく相手の科目を書きます。",
+      "related": [
+        "転記",
+        "諸口"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "sundries",
+      "term": "諸口",
+      "reading": "しょくち",
+      "category": "book",
+      "definition": "転記のとき、相手の科目が2つ以上ある場合に、摘要に科目名を並べる代わりに書く言葉です。",
+      "related": [
+        "摘要",
+        "転記"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "subsidiary-books",
+      "term": "補助簿",
+      "reading": "ほじょぼ",
+      "category": "book",
+      "definition": "主要簿では見えない明細（得意先ごと、商品ごとなど）を記録するために、必要に応じて作る帳簿です。現金出納帳・商品有高帳・売掛金元帳などがあり、試験ではある取引がどの補助簿に記入されるかがよく問われます。",
+      "related": [
+        "主要簿",
+        "現金出納帳",
+        "商品有高帳",
+        "売掛金元帳",
+        "固定資産台帳"
+      ],
+      "chapter": "step4-ch2",
+      "note": "補助簿のうち受取手形記入帳・支払手形記入帳は、2027年4月1日以降の試験では範囲外です。",
+      "reviewed": false
+    },
+    {
+      "id": "cash-book",
+      "term": "現金出納帳",
+      "reading": "げんきんすいとうちょう",
+      "category": "book",
+      "definition": "現金の収入・支出の明細と残高を記録する補助簿です。月末に残高を次月繰越として記入して締め切ります。",
+      "related": [
+        "現金",
+        "補助簿"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "checking-account-book",
+      "term": "当座預金出納帳",
+      "reading": "とうざよきんすいとうちょう",
+      "category": "book",
+      "definition": "当座預金の預け入れ・引き出しの明細と残高を記録する補助簿です。「借／貸」の欄は、残高が預金のある状態（借）か、借越の状態（貸）かを表します。",
+      "related": [
+        "当座預金",
+        "当座借越",
+        "補助簿"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "inventory-ledger",
+      "term": "商品有高帳",
+      "reading": "しょうひんありだかちょう",
+      "category": "book",
+      "definition": "商品の種類ごとに、受入・払出・残高の数量・単価・金額を記録する補助簿です。売上の行でも、売価ではなく原価で記入します。払出単価は先入先出法や移動平均法で決めます。",
+      "related": [
+        "先入先出法",
+        "移動平均法",
+        "補助簿",
+        "売上原価"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "accounts-receivable-ledger",
+      "term": "売掛金元帳",
+      "reading": "うりかけきんもとちょう",
+      "category": "book",
+      "definition": "得意先ごとに売掛金の増減と残高を記録する補助簿で、得意先元帳ともいいます。各得意先の残高を合計すると、総勘定元帳の売掛金勘定の残高と一致します。",
+      "related": [
+        "売掛金",
+        "買掛金元帳",
+        "補助簿",
+        "得意先"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "accounts-payable-ledger",
+      "term": "買掛金元帳",
+      "reading": "かいかけきんもとちょう",
+      "category": "book",
+      "definition": "仕入先ごとに買掛金の増減と残高を記録する補助簿で、仕入先元帳ともいいます。各仕入先の残高を合計すると、総勘定元帳の買掛金勘定の残高と一致します。",
+      "related": [
+        "買掛金",
+        "売掛金元帳",
+        "補助簿",
+        "仕入先"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "purchases-book",
+      "term": "仕入帳",
+      "reading": "しいれちょう",
+      "category": "book",
+      "definition": "仕入の取引を、仕入先・支払方法・品名・数量・単価とともに記録する補助簿です。返品は赤字で記入し、総仕入高から差し引いて純仕入高を求めます。",
+      "related": [
+        "仕入",
+        "売上帳",
+        "補助簿",
+        "返品"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "sales-book",
+      "term": "売上帳",
+      "reading": "うりあげちょう",
+      "category": "book",
+      "definition": "売上の取引を、得意先・受取方法・品名・数量・単価とともに記録する補助簿です。返品は赤字で記入し、総売上高から差し引いて純売上高を求めます。",
+      "related": [
+        "売上",
+        "仕入帳",
+        "補助簿",
+        "返品"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "fixed-assets-register",
+      "term": "固定資産台帳",
+      "reading": "こていしさんだいちょう",
+      "category": "book",
+      "definition": "固定資産ごとに、取得日・取得原価・耐用年数・減価償却累計額・帳簿価額などを記録する補助簿です。",
+      "related": [
+        "固定資産",
+        "減価償却",
+        "補助簿"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "fifo",
+      "term": "先入先出法",
+      "reading": "さきいれさきだしほう",
+      "category": "book",
+      "definition": "先に受け入れた商品から先に払い出したものとみなして、払出単価を決める方法です。単価の違う商品が残っているときは、単価ごとに行を分けて記入します。",
+      "related": [
+        "移動平均法",
+        "商品有高帳"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "moving-average-method",
+      "term": "移動平均法",
+      "reading": "いどうへいきんほう",
+      "category": "book",
+      "definition": "商品を受け入れるたびに、残高と合わせた平均単価を計算し直し、その単価で払い出す方法です。平均単価は（残高の金額＋受入の金額）÷（残高の数量＋受入の数量）で求めます。",
+      "related": [
+        "先入先出法",
+        "商品有高帳"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "slip",
+      "term": "伝票",
+      "reading": "でんぴょう",
+      "category": "book",
+      "definition": "仕訳帳の代わりに、取引を1件ずつ記入する用紙です。3級では、入金伝票（現金が増える取引）・出金伝票（現金が減る取引）・振替伝票（現金が動かない取引）の3種類を使う3伝票制を学びます。",
+      "related": [
+        "仕訳",
+        "振替",
+        "仕訳帳"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "closing",
+      "term": "決算",
+      "reading": "けっさん",
+      "category": "closing",
+      "definition": "会計期間の終わりに帳簿の記録を整理して、当期純利益と期末の財政状態をまとめる手続きです。決算整理、精算表の作成、決算振替と帳簿の締切、損益計算書・貸借対照表の作成の順に進めます。",
+      "related": [
+        "決算整理",
+        "精算表",
+        "決算振替",
+        "期末"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "closing-adjustments",
+      "term": "決算整理",
+      "reading": "けっさんせいり",
+      "category": "closing",
+      "definition": "期中の記録を、期末の正しい金額に直す手続きです。売上原価の算定、貸倒引当金の設定、減価償却、経過勘定の計上などがあり、そのための仕訳を決算整理仕訳といいます。",
+      "related": [
+        "決算",
+        "売上原価",
+        "差額補充法",
+        "減価償却",
+        "経過勘定"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "trial-balance",
+      "term": "試算表",
+      "reading": "しさんひょう",
+      "category": "closing",
+      "definition": "すべての勘定の金額を1つの表にまとめ、転記が正しいかを確かめる表です。借方・貸方の合計を並べる合計試算表、残高だけを並べる残高試算表、両方をまとめた合計残高試算表があります。仕訳の書き忘れや科目の取り違えなど、試算表では見つけられない誤りもあります。",
+      "related": [
+        "貸借平均の原理",
+        "精算表",
+        "残高"
+      ],
+      "chapter": "step3-ch1",
+      "reviewed": false
+    },
+    {
+      "id": "worksheet",
+      "term": "精算表",
+      "reading": "せいさんひょう",
+      "category": "closing",
+      "definition": "決算整理前の試算表に決算整理を加えて、損益計算書と貸借対照表の数字を作るまでを1枚にまとめた表です。3級では、金額の欄が8つある8桁精算表がよく使われます。",
+      "related": [
+        "試算表",
+        "決算整理",
+        "損益計算書",
+        "貸借対照表"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "closing-entries",
+      "term": "決算振替",
+      "reading": "けっさんふりかえ",
+      "category": "closing",
+      "definition": "決算整理の後、収益と費用の各勘定の残高を損益勘定に移し、その差額である当期純利益（または当期純損失）を繰越利益剰余金に移す手続きです。収益・費用を損益勘定に移す仕訳を、損益振替と呼ぶこともあります。",
+      "example": "借方 損益 34,000 ／ 貸方 繰越利益剰余金 34,000",
+      "related": [
+        "損益",
+        "繰越利益剰余金",
+        "当期純利益"
+      ],
+      "chapter": "step3-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "carry-forward",
+      "term": "繰越",
+      "reading": "くりこし",
+      "category": "closing",
+      "definition": "資産・負債・純資産の残高を、次の期間へ引き継ぐことです。帳簿を締め切るときに残高を「次期繰越」として記入し、翌期首に「前期繰越」として記入します。月単位の帳簿では次月繰越・前月繰越といいます。",
+      "related": [
+        "期首",
+        "期末",
+        "残高"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "depreciation",
+      "term": "減価償却",
+      "reading": "げんかしょうきゃく",
+      "category": "closing",
+      "definition": "建物・備品・車両運搬具の価値の減少を、使う期間にわたって費用として配分する手続きで、決算のときに行います。土地は減価償却を行いません。",
+      "example": "借方 減価償却費 50,000 ／ 貸方 減価償却累計額 50,000",
+      "related": [
+        "減価償却費",
+        "減価償却累計額",
+        "定額法",
+        "耐用年数",
+        "残存価額"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "straight-line-method",
+      "term": "定額法",
+      "reading": "ていがくほう",
+      "category": "closing",
+      "definition": "毎年同じ金額を減価償却費とする計算方法です。1年分の減価償却費は（取得原価−残存価額）÷耐用年数で求め、期中に取得したときは月割にします。",
+      "related": [
+        "定率法",
+        "耐用年数",
+        "残存価額",
+        "減価償却",
+        "月割"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "declining-balance-method",
+      "term": "定率法",
+      "reading": "ていりつほう",
+      "category": "closing",
+      "definition": "まだ償却していない帳簿価額に一定の償却率をかけて、減価償却費を計算する方法です。減価償却費は期首帳簿価額（取得原価−期首の減価償却累計額）×償却率で求めるので、償却額は毎年小さくなります。",
+      "related": [
+        "定額法",
+        "償却率",
+        "帳簿価額",
+        "減価償却"
+      ],
+      "chapter": "step4-ch4",
+      "note": "現行の出題区分表では2級の論点で、2027年4月1日以降の試験から3級に加わります。3級では簡易な出題にとどめられ、償却率は問題文で示されます。",
+      "reviewed": false
+    },
+    {
+      "id": "depreciation-rate",
+      "term": "償却率",
+      "reading": "しょうきゃくりつ",
+      "category": "closing",
+      "definition": "定率法で、期首帳簿価額にかけて減価償却費を求めるための一定の率です。定額法でも、1÷耐用年数を償却率と呼ぶことがあります。",
+      "related": [
+        "定率法",
+        "定額法",
+        "耐用年数"
+      ],
+      "chapter": "step4-ch4",
+      "note": "定率法は2027年4月1日以降の試験から3級に加わり、償却率は問題文で示されます。",
+      "reviewed": false
+    },
+    {
+      "id": "residual-value",
+      "term": "残存価額",
+      "reading": "ざんぞんかがく",
+      "category": "closing",
+      "definition": "耐用年数が終わったときに残ると見込まれる価値です。定額法では、取得原価からこの額を差し引いて計算します。3級ではゼロとすることが多く、「取得原価の10％」のように問題文で示されることもあります。",
+      "related": [
+        "定額法",
+        "耐用年数",
+        "取得原価"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "useful-life",
+      "term": "耐用年数",
+      "reading": "たいようねんすう",
+      "category": "closing",
+      "definition": "固定資産を使えると見込まれる年数です。定額法では、（取得原価−残存価額）をこの年数で割って1年分の減価償却費を求めます。",
+      "related": [
+        "定額法",
+        "残存価額",
+        "減価償却"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "indirect-method",
+      "term": "間接法",
+      "reading": "かんせつほう",
+      "category": "closing",
+      "definition": "減価償却の記帳方法の1つで、借方に減価償却費、貸方に減価償却累計額を記入します。固定資産の勘定は取得原価のまま残ります。このサイトでは間接法を中心に扱います。",
+      "example": "借方 減価償却費 50,000 ／ 貸方 減価償却累計額 50,000",
+      "related": [
+        "直接法",
+        "減価償却累計額",
+        "帳簿価額"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "direct-method",
+      "term": "直接法",
+      "reading": "ちょくせつほう",
+      "category": "closing",
+      "definition": "減価償却の記帳方法の1つで、貸方に固定資産の勘定を記入して、資産の金額を直接減らします。問題文が間接法を指示しているときは使いません。",
+      "example": "借方 減価償却費 50,000 ／ 貸方 備品 50,000",
+      "related": [
+        "間接法",
+        "減価償却"
+      ],
+      "chapter": "step2-ch4",
+      "reviewed": false
+    },
+    {
+      "id": "monthly-proration",
+      "term": "月割",
+      "reading": "つきわり",
+      "category": "closing",
+      "definition": "1年分の金額を12で割り、該当する月数分だけを計上する計算のことです。期中に取得した固定資産の減価償却費や、経過勘定の金額の計算で使います。",
+      "related": [
+        "減価償却",
+        "経過勘定",
+        "定額法"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "accrual-accounts",
+      "term": "経過勘定",
+      "reading": "けいかかんじょう",
+      "category": "closing",
+      "definition": "お金を支払った（受け取った）時期と、費用（収益）が属する期間がずれているときに、決算で調整のために使う勘定の総称です。前払費用・未払費用・前受収益・未収収益の4つがあります。",
+      "related": [
+        "前払費用",
+        "未払費用",
+        "前受収益",
+        "未収収益",
+        "繰延べ",
+        "見越し",
+        "再振替仕訳"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "deferral",
+      "term": "繰延べ",
+      "reading": "くりのべ",
+      "category": "closing",
+      "definition": "すでに支払った（受け取った）お金のうち、次期の分を当期の費用（収益）から除くことです。費用の繰延べには前払費用、収益の繰延べには前受収益を使います。",
+      "example": "借方 前払費用 12,000 ／ 貸方 保険料 12,000",
+      "related": [
+        "見越し",
+        "前払費用",
+        "前受収益",
+        "経過勘定"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "accrual",
+      "term": "見越し",
+      "reading": "みこし",
+      "category": "closing",
+      "definition": "まだ支払っていない（受け取っていない）が、当期の分としてすでに発生している費用（収益）を、当期に計上することです。費用の見越しには未払費用、収益の見越しには未収収益を使います。",
+      "example": "借方 支払利息 3,000 ／ 貸方 未払費用 3,000",
+      "related": [
+        "繰延べ",
+        "未払費用",
+        "未収収益",
+        "経過勘定"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "reversing-entry",
+      "term": "再振替仕訳",
+      "reading": "さいふりかえしわけ",
+      "category": "closing",
+      "definition": "決算で計上した経過勘定や貯蔵品、当座借越などを、翌期首に決算整理仕訳と逆の仕訳で元の勘定に戻すことです。",
+      "example": "借方 保険料 12,000 ／ 貸方 前払費用 12,000",
+      "related": [
+        "経過勘定",
+        "貯蔵品",
+        "当座借越",
+        "期首"
+      ],
+      "chapter": "step3-ch3",
+      "reviewed": false
+    },
+    {
+      "id": "bad-debts",
+      "term": "貸倒れ",
+      "reading": "かしだおれ",
+      "category": "closing",
+      "definition": "得意先の倒産などで、売掛金などが回収できなくなることです。当期に発生した売掛金なら全額を貸倒損失とします。前期以前に発生した売掛金なら貸倒引当金を取り崩し、足りない分を貸倒損失とします。",
+      "example": "借方 貸倒引当金 5,000・貸倒損失 4,000 ／ 貸方 売掛金 9,000",
+      "related": [
+        "貸倒損失",
+        "貸倒引当金",
+        "償却債権取立益"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "allowance-top-up-method",
+      "term": "差額補充法",
+      "reading": "さがくほじゅうほう",
+      "category": "closing",
+      "definition": "貸倒引当金の設定方法で、見積額と決算整理前の残高を比べ、差額だけを調整します。見積額の方が多ければ差額を貸倒引当金繰入、残高の方が多ければ差額を貸倒引当金戻入とします。",
+      "example": "借方 貸倒引当金繰入 6,000 ／ 貸方 貸倒引当金 6,000",
+      "related": [
+        "貸倒引当金",
+        "貸倒引当金繰入",
+        "貸倒引当金戻入"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "three-part-method",
+      "term": "三分法",
+      "reading": "さんぶんぽう",
+      "category": "closing",
+      "definition": "商品売買を、仕入（費用）・売上（収益）・繰越商品（資産）の3つの勘定で記録する方法です。日々の仕訳では仕入と売上だけを使い、繰越商品は決算整理で売上原価を算定するときに使います。",
+      "example": "借方 仕入 70,000 ／ 貸方 買掛金 70,000",
+      "related": [
+        "仕入",
+        "売上",
+        "繰越商品",
+        "売上原価対立法"
+      ],
+      "chapter": "step2-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "perpetual-method",
+      "term": "売上原価対立法",
+      "reading": "うりあげげんかたいりつほう",
+      "category": "closing",
+      "definition": "商品を仕入れたときは商品（資産）を増やし、販売したときに売上と同時に、売った商品の原価を売上原価（費用）として記録する方法です。販売のつど売上原価勘定に振り替える方法ともいい、決算で売上原価を算定する仕訳は不要です。",
+      "example": "借方 売上原価 54,000 ／ 貸方 商品 54,000",
+      "related": [
+        "三分法",
+        "売上原価",
+        "商品"
+      ],
+      "chapter": "step4-ch4",
+      "note": "現行の出題区分表では2級の論点で、2027年4月1日以降の試験から3級に加わります。「売上原価対立法」は、このサイトでの呼び方です。",
+      "reviewed": false
+    },
+    {
+      "id": "stocktaking",
+      "term": "棚卸",
+      "reading": "たなおろし",
+      "category": "closing",
+      "definition": "期末に売れ残っている商品の数量や金額を確かめることです。期首に残っていた商品の額を期首商品棚卸高、期末に残っている商品の額を期末商品棚卸高といい、売上原価の計算に使います。",
+      "example": "借方 繰越商品 55,000 ／ 貸方 仕入 55,000",
+      "related": [
+        "売上原価",
+        "繰越商品"
+      ],
+      "chapter": "step3-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "gross-profit",
+      "term": "売上総利益",
+      "reading": "うりあげそうりえき",
+      "category": "closing",
+      "definition": "売上高から売上原価を差し引いた利益で、商品の売買そのものから得たもうけを表します。",
+      "related": [
+        "売上",
+        "売上原価",
+        "当期純利益"
+      ],
+      "chapter": "step4-ch2",
+      "reviewed": false
+    },
+    {
+      "id": "retirement",
+      "term": "除却",
+      "reading": "じょきゃく",
+      "category": "closing",
+      "definition": "使えなくなった、または使わなくなった固定資産を帳簿から取り除くことです。取得原価と減価償却累計額を取り消し、帳簿価額と処分見込額の差額を固定資産除却損（費用）とします。",
+      "example": "借方 減価償却累計額 270,000・貯蔵品 10,000・固定資産除却損 20,000 ／ 貸方 備品 300,000",
+      "related": [
+        "固定資産",
+        "帳簿価額",
+        "減価償却累計額"
+      ],
+      "chapter": "step4-ch4",
+      "note": "現行の出題区分表では2級の論点で、2027年4月1日以降の試験から3級に加わります（廃棄を含む）。処分見込額の科目など細かい扱いは、問題文の指示に従います。",
+      "reviewed": false
+    },
+    {
+      "id": "consumption-tax",
+      "term": "消費税",
+      "reading": "しょうひぜい",
+      "category": "tax",
+      "definition": "商品の販売やサービスの提供にかかる税金です。会社は、売上で受け取った消費税から仕入などで支払った消費税を差し引いた額を国に納めます。3級では税抜方式で記録します。",
+      "related": [
+        "税抜方式",
+        "仮払消費税",
+        "仮受消費税",
+        "未払消費税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "tax-exclusive-method",
+      "term": "税抜方式",
+      "reading": "ぜいぬきほうしき",
+      "category": "tax",
+      "definition": "消費税の記帳方法の1つで、仕入・売上などを税抜の金額で記録し、消費税を仮払消費税・仮受消費税として分けて記録します。現金・売掛金などの代金は税込の金額です。決算で両者を相殺し、差額を未払消費税とします。",
+      "example": "借方 仕入 50,000・仮払消費税 5,000 ／ 貸方 現金 55,000",
+      "related": [
+        "消費税",
+        "仮払消費税",
+        "仮受消費税",
+        "未払消費税"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "withholding",
+      "term": "源泉徴収",
+      "reading": "げんせんちょうしゅう",
+      "category": "tax",
+      "definition": "会社が従業員に給料を支払うときに所得税（源泉所得税）を差し引いて預かり、後でまとめて国に納めるしくみです。差し引いた額は預り金で処理し、給料は差し引く前の総額で記録します。",
+      "example": "借方 給料 200,000 ／ 貸方 預り金 10,000・現金 190,000",
+      "related": [
+        "預り金",
+        "給料"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "corporate-taxes",
+      "term": "法人税等",
+      "reading": "ほうじんぜいとう",
+      "category": "tax",
+      "definition": "法人税・住民税・事業税をまとめた呼び方で、会社のもうけ（利益）をもとに計算されます。費用の科目は「法人税、住民税及び事業税」で、決算でほかの整理をすべて終えてから計上します。",
+      "related": [
+        "法人税、住民税及び事業税",
+        "仮払法人税等",
+        "未払法人税等",
+        "中間申告"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "interim-tax-return",
+      "term": "中間申告",
+      "reading": "ちゅうかんしんこく",
+      "category": "tax",
+      "definition": "期の途中で、前年の実績などをもとに法人税等の一部を先に申告・納付することです。納付額は仮払法人税等（資産）で処理し、決算で確定した税額から差し引きます。",
+      "example": "借方 仮払法人税等 60,000 ／ 貸方 普通預金 60,000",
+      "related": [
+        "仮払法人税等",
+        "法人税等"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "stamp-duty",
+      "term": "印紙税",
+      "reading": "いんしぜい",
+      "category": "tax",
+      "definition": "契約書や領収書などの文書にかかる税金で、収入印紙を買って貼ることで納めます。租税公課（費用）で処理し、郵便切手（通信費）とは区別します。決算日に未使用の収入印紙は貯蔵品に振り替えます。",
+      "example": "借方 租税公課 2,000 ／ 貸方 現金 2,000",
+      "related": [
+        "租税公課",
+        "貯蔵品",
+        "通信費"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    },
+    {
+      "id": "fixed-asset-tax",
+      "term": "固定資産税",
+      "reading": "こていしさんぜい",
+      "category": "tax",
+      "definition": "土地・建物などの固定資産を持っていることにかかる税金です。会社のもうけにかかる税金ではないので、租税公課（費用）で処理します。",
+      "example": "借方 租税公課 40,000 ／ 貸方 普通預金 40,000",
+      "related": [
+        "租税公課",
+        "固定資産",
+        "法人税等"
+      ],
+      "chapter": "step2-ch5",
+      "reviewed": false
+    }
+  ]
+}
