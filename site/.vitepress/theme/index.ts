@@ -4,6 +4,7 @@ import DrillPlayer from './DrillPlayer.vue'
 import Roadmap from './Roadmap.vue'
 import ProgressBoard from './ProgressBoard.vue'
 import MockExam from './MockExam.vue'
+import Glossary from './Glossary.vue'
 
 export default {
   extends: DefaultTheme,
@@ -12,5 +13,6 @@ export default {
     app.component('Roadmap', Roadmap)
     app.component('ProgressBoard', ProgressBoard)
     app.component('MockExam', MockExam)
+    app.component('Glossary', Glossary)
   },
 } satisfies Theme

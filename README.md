@@ -134,6 +134,35 @@ Excel などで過去問を整形して CSV にし、変換ツールで問題 JS
 - TAC の模範解答の著作権は TAC にあります。公開しないでください（`data/questions/public/` に置かない、共有しない）。
 - 構造は `npm run validate` で検査され、`npm run build` の `check-dist` が dist への混入を検査します。
 
+## 用語集
+
+`/glossary` で、簿記の用語と勘定科目を検索・分類絞り込み・五十音順で引けます。用語データは `data/glossary/terms.json` に置く公開データです（ファイルが無い間は「用語がまだありません」と表示します）。
+
+用語を足すには、`terms` 配列に次の形式の要素を追加します。
+
+```json
+{
+  "id": "kari-ukekin",
+  "term": "仮受金",
+  "reading": "かりうけきん",
+  "category": "liability",
+  "definition": "内容や相手がまだ分からない入金を、一時的に記録しておく勘定科目です。",
+  "side": "credit",
+  "example": "（借）現金 1,000 （貸）仮受金 1,000",
+  "related": ["仮払金"],
+  "chapter": "step1-ch2",
+  "note": "制度改定などの補足",
+  "reviewed": false
+}
+```
+
+- 必須は `id`, `term`, `reading`, `category`, `definition`, `reviewed`。`side`, `example`, `related`, `chapter`, `note` は省略できます。
+- `reading` はひらがなで書きます（長音「ー」と中点「・」は可）。五十音の見出しと検索に使います。
+- `category` は `asset`（資産）, `liability`（負債）, `equity`（純資産）, `revenue`（収益）, `expense`（費用）, `basic`（基本用語）, `transaction`（取引）, `book`（帳簿）, `closing`（決算）, `tax`（税金）のいずれかです。
+- `npm run validate` が次を検査します。`id` は英数小文字とハイフンで重複なし、`term` は空でなく重複なし、`reading` はひらがな等のみ、`definition` は 1〜400 字、`example` は 1〜200 字、`side` は `debit` か `credit`、`related` は実在する別の用語名、`chapter` は `site/steps` に実在する章 id、`reviewed` は真偽値です。
+- `src/lib/accounts.ts` の勘定科目はすべて用語として収録する必要があります。勘定科目の用語は、`category` が資産・負債・純資産・収益・費用のいずれかで、`side`（増える側）が必須です。
+- 説明は教科書や過去問の文章を写さず、自分の言葉で書きます。確認が済んだら `reviewed` を `true` にします（`false` の間は画面に「未確認」と出ます）。
+
 ## 初回の GitHub 設定
 
 初めて公開するときは、リポジトリの Settings → Pages → Source を「GitHub Actions」に設定する。以後、デプロイ用ワークフロー（`.github/workflows/deploy.yml`）は `main` への push で起動する。

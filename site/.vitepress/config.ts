@@ -23,6 +23,7 @@ export default defineConfig({
       { text: '解説', link: chapters[0]?.link ?? '/' },
       { text: 'ドリル', link: '/drill' },
       { text: '模擬試験', link: '/mock' },
+      { text: '用語集', link: '/glossary' },
       { text: '進捗', link: '/progress' },
     ],
     sidebar,

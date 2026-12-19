@@ -4,6 +4,8 @@ import { join, resolve, sep } from 'node:path'
 import { validateQuestions, checkSetFolder, checkChapters } from '../src/lib/schema'
 import { validateMockSets } from '../src/lib/mock'
 import { listChapters } from '../src/lib/chapters'
+import { validateGlossary } from '../src/lib/glossary'
+import { ACCOUNTS } from '../src/lib/accounts'
 
 function walk(dir: string): string[] {
   if (!existsSync(dir)) return []
@@ -51,9 +53,31 @@ errors.push(...validateMockSets(mockItems))
 errors.push(...checkSetFolder(items))
 const chapterIds = new Set(listChapters(resolve('site/steps')).map((c) => c.chapter))
 errors.push(...checkChapters(items, chapterIds))
+
+// 用語集（ファイルが無ければ検査しない）
+const glossaryPath = resolve('data/glossary/terms.json')
+let glossaryCount: number | null = null
+if (existsSync(glossaryPath)) {
+  let parsed: unknown
+  let ok = true
+  try {
+    parsed = JSON.parse(readFileSync(glossaryPath, 'utf8'))
+  } catch (e) {
+    ok = false
+    // 本文の断片を出さないよう、位置情報のみ示す
+    const pos = /position (\d+)/.exec((e as Error).message)
+    const where = pos ? `（先頭から ${pos[1]} 文字目付近）` : ''
+    errors.push(`data/glossary/terms.json: JSON の解析に失敗${where}`)
+  }
+  if (ok) {
+    errors.push(...validateGlossary(parsed, chapterIds, ACCOUNTS).map((m) => `用語集: ${m}`))
+    const t = (parsed as { terms?: unknown })?.terms
+    glossaryCount = Array.isArray(t) ? t.length : 0
+  }
+}
 if (errors.length > 0) {
   console.error('validate: 問題データにエラーがある:')
   for (const e of errors) console.error(`  ${e}`)
   process.exit(1)
 }
-console.log(`validate: OK（${items.length} ファイル${mockItems.length > 0 ? `、模試 ${mockItems.length} ファイル` : ''}）`)
+console.log(`validate: OK（${items.length} ファイル${mockItems.length > 0 ? `、模試 ${mockItems.length} ファイル` : ''}${glossaryCount !== null ? `、用語集 ${glossaryCount} 語` : ''}）`)
